@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimulatorConsole", "Simulat
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Formularios", "Formularios\Formularios.csproj", "{55800058-E5FD-48ED-9EBA-DF4529848F8F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionUsuarios", "GestionUsuarios\GestionUsuarios.csproj", "{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestionBD", "GestionUsuarios\GestionBD.csproj", "{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -5,7 +5,7 @@ using System.IO;
 namespace GestionUsuarios
 {
     // funciones de la base de datos de usuarios
-    public class Gestion
+    public class GestionUsuarios
     {
         SQLiteConnection cnx;
 
@@ -13,7 +13,7 @@ namespace GestionUsuarios
         // devuelve 0 si va bien y -1 si no encuentra el fichero
         public int Iniciar()
         {
-            string ruta = "..\\..\\..\\BaseDatos\\usuarios.db";
+            string ruta = "..\\..\\..\\BaseDatos\\datos.db";
 
             if (File.Exists(ruta) == false)
                 return -1;

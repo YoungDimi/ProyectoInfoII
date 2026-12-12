@@ -8,7 +8,7 @@ namespace Formularios
     public partial class FormLogin : Form
 
     {
-        Gestion mi_base = new Gestion();
+        GestionUsuarios.GestionUsuarios mi_base = new GestionUsuarios.GestionUsuarios();
         bool autenticado = false; // true cuando el usuario entra bien
         bool baseAbierta = false; // true si se ha podido abrir la base de datos
 

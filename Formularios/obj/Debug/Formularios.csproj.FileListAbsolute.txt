@@ -117,3 +117,8 @@ C:\Users\palo\source\repos\ProyectoInfo2_v2\Formularios\bin\Debug\GestionUsuario
 C:\Users\palo\source\repos\ProyectoInfo2_v2\Formularios\bin\Debug\System.Data.SQLite.dll
 C:\Users\palo\source\repos\ProyectoInfo2_v2\Formularios\bin\Debug\GestionUsuarios.pdb
 C:\Users\palo\source\repos\ProyectoInfo2_v2\Formularios\obj\Debug\Formularios.FormLogin.resources
+C:\Users\ACER\source\repos\SimuladorATC_INFO2\Formularios\bin\Debug\GestionUsuarios.dll
+C:\Users\ACER\source\repos\SimuladorATC_INFO2\Formularios\bin\Debug\System.Data.SQLite.dll
+C:\Users\ACER\source\repos\SimuladorATC_INFO2\Formularios\bin\Debug\GestionUsuarios.pdb
+C:\Users\ACER\source\repos\SimuladorATC_INFO2\Formularios\obj\Debug\Formularios.FormCompanias.resources
+C:\Users\ACER\source\repos\SimuladorATC_INFO2\Formularios\obj\Debug\Formularios.FormLogin.resources

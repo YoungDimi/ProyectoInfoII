@@ -90,5 +90,11 @@ namespace Formularios
             formEspacioAereo.ShowDialog();
 
         }
+        // abre la ventana de gestion de compañias
+        private void gestionarCompañiasAéreasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormCompanias formCompanias = new FormCompanias();
+            formCompanias.ShowDialog();
+        }
     }
 }

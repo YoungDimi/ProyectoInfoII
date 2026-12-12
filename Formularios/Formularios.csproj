@@ -54,6 +54,12 @@
     <Compile Include="FlightInfo.Designer.cs">
       <DependentUpon>FlightInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormCompanias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormCompanias.Designer.cs">
+      <DependentUpon>FormCompanias.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +110,9 @@
     <EmbeddedResource Include="FormCambiarVelocidades.resx">
       <DependentUpon>FormCambiarVelocidades.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormCompanias.resx">
+      <DependentUpon>FormCompanias.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormDatosVuelos.resx">
       <DependentUpon>FormDatosVuelos.cs</DependentUpon>
     </EmbeddedResource>
@@ -150,13 +159,18 @@
       <Project>{3b53fcd9-7a68-42ef-a9da-b0628f94a07e}</Project>
       <Name>FlightLib</Name>
     </ProjectReference>
-    <ProjectReference Include="..\GestionUsuarios\GestionUsuarios.csproj">
+    <ProjectReference Include="..\GestionUsuarios\GestionBD.csproj">
       <Project>{6a1b9682-8c34-4e31-90ca-10ade9108ebc}</Project>
-      <Name>GestionUsuarios</Name>
+      <Name>GestionBD</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\avion_negro.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\vuelos_conflicto.txt" />
+    <Content Include="bin\Debug\vuelos_con_errores.txt" />
+    <Content Include="bin\Debug\vuelos_sin_conflicto.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

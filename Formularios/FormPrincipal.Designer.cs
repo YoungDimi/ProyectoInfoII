@@ -35,6 +35,7 @@
             this.introducirPlanesDeVueloToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.configuraciónDelSimuladorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.espacioAereoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.gestionarCompañiasAéreasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,7 +63,8 @@
             this.opcionesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.introducirPlanesDeVueloToolStripMenuItem,
             this.configuraciónDelSimuladorToolStripMenuItem,
-            this.espacioAereoToolStripMenuItem});
+            this.espacioAereoToolStripMenuItem,
+            this.gestionarCompañiasAéreasToolStripMenuItem});
             this.opcionesToolStripMenuItem.Name = "opcionesToolStripMenuItem";
             this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(85, 24);
             this.opcionesToolStripMenuItem.Text = "Opciones";
@@ -87,6 +89,13 @@
             this.espacioAereoToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
             this.espacioAereoToolStripMenuItem.Text = "Espacio Aereo";
             this.espacioAereoToolStripMenuItem.Click += new System.EventHandler(this.espacioAereoToolStripMenuItem_Click);
+            // 
+            // gestionarCompañiasAéreasToolStripMenuItem
+            // 
+            this.gestionarCompañiasAéreasToolStripMenuItem.Name = "gestionarCompañiasAéreasToolStripMenuItem";
+            this.gestionarCompañiasAéreasToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.gestionarCompañiasAéreasToolStripMenuItem.Text = "Gestionar compañias aéreas";
+            this.gestionarCompañiasAéreasToolStripMenuItem.Click += new System.EventHandler(this.gestionarCompañiasAéreasToolStripMenuItem_Click);
             // 
             // Principal
             // 
@@ -113,6 +122,7 @@
         private System.Windows.Forms.ToolStripMenuItem introducirPlanesDeVueloToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem configuraciónDelSimuladorToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem espacioAereoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem gestionarCompañiasAéreasToolStripMenuItem;
     }
 }
 
