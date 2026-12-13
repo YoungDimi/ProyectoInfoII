@@ -235,5 +235,11 @@ namespace FlightLib
                 return true;
             }
         }
+        // devuelve las posiciones por las que ha pasado el vuelo
+        // de la mas reciente a la mas antigua
+        public Position[] GetHistorial()
+        {
+            return historial.ToArray();
+        }
     }
 }

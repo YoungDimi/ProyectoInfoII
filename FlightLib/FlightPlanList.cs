@@ -167,6 +167,28 @@ namespace FlightLib
             return lista.Count;
         }
 
+        // devuelve la posicion en la lista del vuelo con ese id, -1 si no esta
+        public int BuscarIndice(string id)
+        {
+            for (int i = 0; i < lista.Count; i++)
+            {
+                if (lista[i].GetId() == id)
+                    return i;
+            }
+            return -1;
+        }
+
+        // quita de la lista el vuelo de la posicion i
+        // devuelve false si esa posicion no existe
+        public bool EliminarFlightPlan(int i)
+        {
+            if (i < 0 || i >= lista.Count)
+                return false;
+
+            lista.RemoveAt(i);
+            return true;
+        }
+
         // mueve todos los vuelos ese tiempo
         public void Mover(int tiempo)
         {
@@ -268,6 +290,8 @@ namespace FlightLib
             }
             return alguno;
         }
+
+        
 
         // true si todos los vuelos han llegado
         public bool HanLlegadoTodos()

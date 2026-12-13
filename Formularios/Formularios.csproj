@@ -54,6 +54,12 @@
     <Compile Include="FlightInfo.Designer.cs">
       <DependentUpon>FlightInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormAddFlight.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAddFlight.Designer.cs">
+      <DependentUpon>FormAddFlight.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormCompanias.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -112,6 +118,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FlightInfo.resx">
       <DependentUpon>FlightInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAddFlight.resx">
+      <DependentUpon>FormAddFlight.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormCambiarVelocidades.resx">
       <DependentUpon>FormCambiarVelocidades.cs</DependentUpon>

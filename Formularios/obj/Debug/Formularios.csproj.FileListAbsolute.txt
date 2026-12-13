@@ -175,3 +175,4 @@ C:\Users\palo\source\repos\ProyectoInfoII\Formularios\bin\Debug\GestionUsuarios.
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormCompanias.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormLogin.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormHistorial.resources
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormAddFlight.resources

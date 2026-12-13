@@ -47,6 +47,11 @@
             this.alarmLabel = new System.Windows.Forms.Label();
             this.eje_y = new System.Windows.Forms.Label();
             this.eje_x = new System.Windows.Forms.Label();
+            this.añadirVueloButton = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
+            this.idEliminarBox = new System.Windows.Forms.TextBox();
+            this.eliminarVueloButton = new System.Windows.Forms.Button();
+            this.mostrarEstelaCheck = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.avion1)).BeginInit();
             this.SuspendLayout();
@@ -180,7 +185,7 @@
             // 
             // guardarYSalirButton
             // 
-            this.guardarYSalirButton.Location = new System.Drawing.Point(693, 8);
+            this.guardarYSalirButton.Location = new System.Drawing.Point(923, 12);
             this.guardarYSalirButton.Name = "guardarYSalirButton";
             this.guardarYSalirButton.Size = new System.Drawing.Size(98, 33);
             this.guardarYSalirButton.TabIndex = 11;
@@ -232,13 +237,67 @@
             this.eje_x.TabIndex = 1;
             this.eje_x.Text = "0";
             // 
+            // añadirVueloButton
+            // 
+            this.añadirVueloButton.Location = new System.Drawing.Point(865, 278);
+            this.añadirVueloButton.Name = "añadirVueloButton";
+            this.añadirVueloButton.Size = new System.Drawing.Size(147, 23);
+            this.añadirVueloButton.TabIndex = 13;
+            this.añadirVueloButton.Text = "Añadir vuelo";
+            this.añadirVueloButton.UseVisualStyleBackColor = true;
+            this.añadirVueloButton.Click += new System.EventHandler(this.añadirVueloButton_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(871, 328);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(81, 13);
+            this.label2.TabIndex = 14;
+            this.label2.Text = "Id para eliminar:";
+            // 
+            // idEliminarBox
+            // 
+            this.idEliminarBox.Location = new System.Drawing.Point(958, 325);
+            this.idEliminarBox.Name = "idEliminarBox";
+            this.idEliminarBox.Size = new System.Drawing.Size(54, 20);
+            this.idEliminarBox.TabIndex = 15;
+            // 
+            // eliminarVueloButton
+            // 
+            this.eliminarVueloButton.Location = new System.Drawing.Point(865, 351);
+            this.eliminarVueloButton.Name = "eliminarVueloButton";
+            this.eliminarVueloButton.Size = new System.Drawing.Size(147, 23);
+            this.eliminarVueloButton.TabIndex = 16;
+            this.eliminarVueloButton.Text = "Eliminar vuelo";
+            this.eliminarVueloButton.UseVisualStyleBackColor = true;
+            this.eliminarVueloButton.Click += new System.EventHandler(this.eliminarVueloButton_Click);
+            // 
+            // mostrarEstelaCheck
+            // 
+            this.mostrarEstelaCheck.AutoSize = true;
+            this.mostrarEstelaCheck.Checked = true;
+            this.mostrarEstelaCheck.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.mostrarEstelaCheck.Location = new System.Drawing.Point(533, 497);
+            this.mostrarEstelaCheck.Name = "mostrarEstelaCheck";
+            this.mostrarEstelaCheck.Size = new System.Drawing.Size(92, 17);
+            this.mostrarEstelaCheck.TabIndex = 17;
+            this.mostrarEstelaCheck.Text = "Mostrar estela";
+            this.mostrarEstelaCheck.UseVisualStyleBackColor = true;
+            this.mostrarEstelaCheck.CheckedChanged += new System.EventHandler(this.mostrarEstelaCheck_CheckedChanged);
+            // 
             // FormEspacioAereo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Window;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.ClientSize = new System.Drawing.Size(796, 548);
+            this.ClientSize = new System.Drawing.Size(1024, 548);
+            this.Controls.Add(this.mostrarEstelaCheck);
+            this.Controls.Add(this.eliminarVueloButton);
+            this.Controls.Add(this.idEliminarBox);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.añadirVueloButton);
             this.Controls.Add(this.alarmLabel);
             this.Controls.Add(this.historialVelocidadesButton);
             this.Controls.Add(this.atrasButton);
@@ -286,6 +345,11 @@
         private System.Windows.Forms.Label alarmLabel;
         private System.Windows.Forms.Label eje_y;
         private System.Windows.Forms.Label eje_x;
+        private System.Windows.Forms.Button añadirVueloButton;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox idEliminarBox;
+        private System.Windows.Forms.Button eliminarVueloButton;
+        private System.Windows.Forms.CheckBox mostrarEstelaCheck;
     }
 
 }

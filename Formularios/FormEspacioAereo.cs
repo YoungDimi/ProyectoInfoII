@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Media;
 
 namespace Formularios
 {
@@ -14,6 +15,7 @@ namespace Formularios
         List<PictureBox> aviones = new List<PictureBox>(); // un picturebox por vuelo, en el mismo orden que la lista
         double securityDistance;
         int cycleTime;
+        bool habiaConflicto = false; // para que el sonido suene solo cuando empieza el conflicto
 
         // un color por vuelo, si hay mas vuelos se repiten
         Color[] colores = { Color.Red, Color.Blue, Color.Green, Color.Orange, Color.Purple };
@@ -60,6 +62,19 @@ namespace Formularios
                 aviones.Add(pb);
             }
         }
+        // crea el picturebox de un vuelo nuevo copiando avion1
+        private void CrearAvion(FlightPlan f)
+        {
+            PictureBox pb = new PictureBox();
+            pb.Image = avion1.Image;
+            pb.Size = avion1.Size;
+            pb.SizeMode = avion1.SizeMode;
+            pb.BackColor = avion1.BackColor;
+            panel1.Controls.Add(pb);
+            pb.Tag = f;
+            pb.Click += FlightInformation;
+            aviones.Add(pb);
+        }
 
         // dibuja las trayectorias y los circulos de seguridad
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -80,6 +95,28 @@ namespace Formularios
             }
 
             lineaGris.Dispose();
+
+            // estela: el camino que ya ha recorrido cada avion, de su color
+            if (mostrarEstelaCheck.Checked)
+            {
+                for (int i = 0; i < lista.GetNumber(); i++)
+                {
+                    FlightPlan f = lista.GetFlightPlan(i);
+                    Position[] puntos = f.GetHistorial();
+                    Pen estela = new Pen(colores[i % colores.Length], 2);
+
+                    // unimos la posicion actual con las anteriores, una a una hacia atras
+                    Point anterior = new Point((int)(centroX + f.GetCurrentPosition().GetX()), (int)(centroY - f.GetCurrentPosition().GetY()));
+                    for (int k = 0; k < puntos.Length; k++)
+                    {
+                        Point p = new Point((int)(centroX + puntos[k].GetX()), (int)(centroY - puntos[k].GetY()));
+                        e.Graphics.DrawLine(estela, anterior, p);
+                        anterior = p;
+                    }
+
+                    estela.Dispose();
+                }
+            }
 
             // circulo rojo clarito en los vuelos que estan en conflicto
             SolidBrush relleno = new SolidBrush(Color.FromArgb(70, Color.Red));
@@ -140,15 +177,39 @@ namespace Formularios
             else
             {
                 alarmLabel.Visible = false;
-            }
-        }
+                // alarma
+                if (lista.HayConflicto(securityDistance))
+                {
+                    autoTimer.Stop();
+                    startAutoButton.Enabled = true;
+                    stopAutoButton.Enabled = false;
+                    alarmLabel.Visible = true;
 
+                    // solo suena en el momento en que empieza el conflicto, no en cada ciclo
+                    if (habiaConflicto == false)
+                        SystemSounds.Beep.Play();
+                    habiaConflicto = true;
+                }
+                else
+                {
+                    alarmLabel.Visible = false;
+                    habiaConflicto = false;
+                }
+            }
+            }
+
+        // al abrir crea los aviones, mira si habra conflicto y los coloca
         // al abrir crea los aviones, mira si habra conflicto y los coloca
         private void FormEspacioAereo_Load(object sender, EventArgs e)
         {
             CrearAviones();
+            PreguntarSiResolver();
+            ColocarAviones();
+        }
 
-            // si se predice conflicto preguntamos si se quiere resolver
+        // si se predice algun conflicto pregunta si se quiere resolver automaticamente
+        private void PreguntarSiResolver()
+        {
             if (lista.PredecirConflictos(securityDistance, cycleTime))
             {
                 DialogResult respuesta = MessageBox.Show(
@@ -160,13 +221,11 @@ namespace Formularios
                 {
                     bool res = lista.ResolverConflictos(securityDistance, cycleTime);
                     if (!res)
-                        MessageBox.Show("No se ha podido resolver el conflicto automáticamente. Se mantendrán las velocidades originales.");
+                        MessageBox.Show("No se ha podido resolver el conflicto automáticamente.");
                     else
                         MessageBox.Show("Se ha resuelto el conflicto automáticamente. Se han ajustado las velocidades de los vuelos.");
                 }
-
             }
-            ColocarAviones();
         }
 
         // mueve un ciclo
@@ -309,6 +368,62 @@ namespace Formularios
             {
                 MessageBox.Show("No se ha podido guardar el fichero.");
             }
+        }
+
+        private void añadirVueloButton_Click(object sender, EventArgs e)
+        {
+            autoTimer.Stop();
+            startAutoButton.Enabled = true;
+            stopAutoButton.Enabled = false;
+
+            FormAddFlight formAdd = new FormAddFlight();
+            formAdd.ShowDialog();
+            FlightPlan nuevo = formAdd.GetFlightPlan();
+            if (nuevo == null)
+                return;
+
+            if (lista.BuscarIndice(nuevo.GetId()) != -1)
+            {
+                MessageBox.Show("Ya hay un vuelo con el identificador " + nuevo.GetId() + ".");
+                return;
+            }
+
+            lista.AddFlightPlan(nuevo);
+            CrearAvion(nuevo);
+            PreguntarSiResolver();
+            ColocarAviones();
+        }
+
+        private void eliminarVueloButton_Click(object sender, EventArgs e)
+        {
+            string id = idEliminarBox.Text;
+            int i = lista.BuscarIndice(id);
+            if (i == -1)
+            {
+                MessageBox.Show("No hay ningún vuelo con el identificador " + id + ".");
+                return;
+            }
+
+            DialogResult respuesta = MessageBox.Show("¿Seguro que quieres eliminar el vuelo " + id + "?", "Eliminar vuelo", MessageBoxButtons.YesNo);
+            if (respuesta != DialogResult.Yes)
+                return;
+
+            autoTimer.Stop();
+            startAutoButton.Enabled = true;
+            stopAutoButton.Enabled = false;
+
+            lista.EliminarFlightPlan(i);
+            // aviones va en el mismo orden que la lista, asi que se quita el de la misma posicion
+            panel1.Controls.Remove(aviones[i]);
+            aviones.RemoveAt(i);
+
+            idEliminarBox.Text = "";
+            ColocarAviones();
+        }
+
+        private void mostrarEstelaCheck_CheckedChanged(object sender, EventArgs e)
+        {
+            panel1.Invalidate();
         }
     }
 

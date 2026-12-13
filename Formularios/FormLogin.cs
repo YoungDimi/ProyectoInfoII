@@ -28,7 +28,7 @@ namespace Formularios
         {
             if (mi_base.Iniciar() == -1)
             {
-                MessageBox.Show("No se encuentra la base de datos de usuarios (BaseDatos\\usuarios.db).");
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
                 entrarButton.Enabled = false;
                 registrarButton.Enabled = false;
             }
