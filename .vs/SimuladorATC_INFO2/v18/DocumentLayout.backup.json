@@ -1,94 +1,70 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\",
+  "WorkspaceRootPath": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formaddconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formaddconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formcambiarvelocidades.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcambiarvelocidades.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formdistanciasvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdistanciasvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\radma\\onedrive\\desktop\\info final\\formularios\\formprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\gestionusuarios\\gestioncompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|solutionrelative:gestionusuarios\\gestioncompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\flightlib\\companias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|solutionrelative:flightlib\\companias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formcompanias.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formdatosvuelos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdatosvuelos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formespacioaereo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formaddconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formaddconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\flightlib\\flightplanlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\gestionusuarios\\gestioncompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|solutionrelative:gestionusuarios\\gestioncompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\flightlib\\flightplanlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|solutionrelative:flightlib\\flightplanlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\flightlib\\flightplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|solutionrelative:flightlib\\flightplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\flightlib\\cambiovelocidad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B53FCD9-7A68-42EF-A9DA-B0628F94A07E}|FlightLib\\FlightLib.csproj|solutionrelative:flightlib\\cambiovelocidad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\gestionusuarios\\gestionusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formdatosvuelos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\flightinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\gestionusuarios\\gestionusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6A1B9682-8C34-4E31-90CA-10ADE9108EBC}|GestionUsuarios\\GestionBD.csproj|solutionrelative:gestionusuarios\\gestionusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\radma\\OneDrive\\Desktop\\info final\\formularios\\formcambiarvelocidades.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcambiarvelocidades.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|c:\\users\\palo\\source\\repos\\proyectoinfoii\\formularios\\formprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formprincipal.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\formularios\\formcompanias.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{55800058-E5FD-48ED-9EBA-DF4529848F8F}|Formularios\\Formularios.csproj|solutionrelative:formularios\\formcompanias.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -97,13 +73,9 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "DockedWidth": 234,
+          "SelectedChildIndex": 9,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
@@ -122,299 +94,206 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FormEspacioAereo.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormEspacioAereo.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormEspacioAereo.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormEspacioAereo.cs [Design]*",
-              "RelativeToolTip": "Formularios\\FormEspacioAereo.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:45:10.317Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "FlightInfo.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FlightInfo.cs",
-              "RelativeDocumentMoniker": "Formularios\\FlightInfo.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FlightInfo.cs [Design]",
-              "RelativeToolTip": "Formularios\\FlightInfo.cs [Design]",
+              "Title": "FormEspacioAereo.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormEspacioAereo.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormEspacioAereo.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormEspacioAereo.cs [Dise\u00F1o]*",
+              "RelativeToolTip": "Formularios\\FormEspacioAereo.cs [Dise\u00F1o]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:45:05.534Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:59:17.519Z",
+              "EditorCaption": " [Dise\u00F1o]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "FormAddConfig.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormAddConfig.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormAddConfig.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormAddConfig.cs [Design]",
-              "RelativeToolTip": "Formularios\\FormAddConfig.cs [Design]",
+              "Title": "FormHistorial.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormHistorial.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormHistorial.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormHistorial.cs*",
+              "RelativeToolTip": "Formularios\\FormHistorial.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:45:04.052Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:58:23.321Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "FormCambiarVelocidades.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCambiarVelocidades.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormCambiarVelocidades.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCambiarVelocidades.cs [Design]",
-              "RelativeToolTip": "Formularios\\FormCambiarVelocidades.cs [Design]",
+              "Title": "FormHistorial.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormHistorial.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormHistorial.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormHistorial.cs [Dise\u00F1o]*",
+              "RelativeToolTip": "Formularios\\FormHistorial.cs [Dise\u00F1o]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:45:02.363Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "FormDatosVuelos.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormDatosVuelos.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.cs [Design]",
-              "RelativeToolTip": "Formularios\\FormDatosVuelos.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:44:58.932Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:55:52.732Z",
+              "EditorCaption": " [Dise\u00F1o]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "FormDistanciasVuelos.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDistanciasVuelos.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormDistanciasVuelos.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDistanciasVuelos.cs [Design]",
-              "RelativeToolTip": "Formularios\\FormDistanciasVuelos.cs [Design]",
+              "Title": "CambioVelocidad.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\FlightLib\\CambioVelocidad.cs",
+              "RelativeDocumentMoniker": "FlightLib\\CambioVelocidad.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\FlightLib\\CambioVelocidad.cs",
+              "RelativeToolTip": "FlightLib\\CambioVelocidad.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA6wDEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:44:56.227Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:48:43.351Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "FormLogin.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormLogin.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormLogin.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormLogin.cs [Design]*",
-              "RelativeToolTip": "Formularios\\FormLogin.cs [Design]*",
+              "Title": "FormDatosVuelos.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormDatosVuelos.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormDatosVuelos.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormDatosVuelos.cs",
+              "RelativeToolTip": "Formularios\\FormDatosVuelos.cs",
+              "ViewState": "AgIAADIAAACAZmZmZmYtwDsAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:43:55.895Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:41:08.688Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "FormPrincipal.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormPrincipal.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormPrincipal.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormPrincipal.cs [Design]*",
-              "RelativeToolTip": "Formularios\\FormPrincipal.cs [Design]*",
+              "DocumentIndex": 0,
+              "Title": "FormEspacioAereo.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormEspacioAereo.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormEspacioAereo.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormEspacioAereo.cs*",
+              "RelativeToolTip": "Formularios\\FormEspacioAereo.cs*",
+              "ViewState": "AgIAAM8AAAAAAAAAAAAEwOgAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:42:56.595Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "FormCompanias.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormCompanias.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.cs [Design]",
-              "RelativeToolTip": "Formularios\\FormCompanias.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:26:55.685Z",
-              "EditorCaption": " [Design]",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:04:26.345Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "FormDatosVuelos.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.cs",
+              "Title": "FormDatosVuelos.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormDatosVuelos.cs",
               "RelativeDocumentMoniker": "Formularios\\FormDatosVuelos.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.cs",
-              "RelativeToolTip": "Formularios\\FormDatosVuelos.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormDatosVuelos.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Formularios\\FormDatosVuelos.cs [Dise\u00F1o]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T14:12:25.922Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:41:06.843Z",
+              "EditorCaption": " [Dise\u00F1o]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 9,
               "Title": "FlightInfo.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FlightInfo.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FlightInfo.cs",
               "RelativeDocumentMoniker": "Formularios\\FlightInfo.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FlightInfo.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FlightInfo.cs",
               "RelativeToolTip": "Formularios\\FlightInfo.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAqwDsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T13:26:03.854Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "GestionCompanias.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\GestionUsuarios\\GestionCompanias.cs",
-              "RelativeDocumentMoniker": "GestionUsuarios\\GestionCompanias.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\GestionUsuarios\\GestionCompanias.cs",
-              "RelativeToolTip": "GestionUsuarios\\GestionCompanias.cs",
-              "ViewState": "AgIAALcAAAAAAAAAAAAEwL0AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T19:28:00.512Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:40:48.437Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
               "Title": "FormCompanias.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.cs",
               "RelativeDocumentMoniker": "Formularios\\FormCompanias.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.cs",
               "RelativeToolTip": "Formularios\\FormCompanias.cs",
-              "ViewState": "AgIAAIQBAAAAAAAAAAAswIoBAAANAAAAAAAAAA==",
+              "ViewState": "AgIAANUAAAAAAAAAAAAuwPQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T16:57:00.135Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:35:03.536Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FormCompanias.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormCompanias.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Formularios\\FormCompanias.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T20:35:00.809Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GestionCompanias.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\GestionUsuarios\\GestionCompanias.cs",
+              "RelativeDocumentMoniker": "GestionUsuarios\\GestionCompanias.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\GestionUsuarios\\GestionCompanias.cs*",
+              "RelativeToolTip": "GestionUsuarios\\GestionCompanias.cs*",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAiwKMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T20:24:47.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FlightPlanList.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\FlightLib\\FlightPlanList.cs",
+              "RelativeDocumentMoniker": "FlightLib\\FlightPlanList.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\FlightLib\\FlightPlanList.cs",
+              "RelativeToolTip": "FlightLib\\FlightPlanList.cs",
+              "ViewState": "AgIAAAYAAAAA6MzMzMwXwBYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T14:31:17.931Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "FormCompanias.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.Designer.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormCompanias.Designer.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCompanias.Designer.cs",
-              "RelativeToolTip": "Formularios\\FormCompanias.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "FormPrincipal.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormPrincipal.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormPrincipal.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormPrincipal.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Formularios\\FormPrincipal.cs [Dise\u00F1o]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T13:50:07.808Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Companias.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\Companias.cs",
-              "RelativeDocumentMoniker": "FlightLib\\Companias.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\Companias.cs",
-              "RelativeToolTip": "FlightLib\\Companias.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T13:49:56.126Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:05:08.088Z",
+              "EditorCaption": " [Dise\u00F1o]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 14,
-              "Title": "FormDatosVuelos.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.Designer.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormDatosVuelos.Designer.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormDatosVuelos.Designer.cs",
-              "RelativeToolTip": "Formularios\\FormDatosVuelos.Designer.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Title": "FormPrincipal.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormPrincipal.Designer.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormPrincipal.Designer.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormPrincipal.Designer.cs",
+              "RelativeToolTip": "Formularios\\FormPrincipal.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T14:14:48.492Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T20:05:04.888Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "FormCambiarVelocidades.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCambiarVelocidades.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormCambiarVelocidades.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormCambiarVelocidades.cs",
-              "RelativeToolTip": "Formularios\\FormCambiarVelocidades.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 12,
+              "Title": "GestionUsuarios.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\GestionUsuarios\\GestionUsuarios.cs",
+              "RelativeDocumentMoniker": "GestionUsuarios\\GestionUsuarios.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\GestionUsuarios\\GestionUsuarios.cs",
+              "RelativeToolTip": "GestionUsuarios\\GestionUsuarios.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T14:17:11.853Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-11-22T16:52:37.447Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 15,
-              "Title": "FormEspacioAereo.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormEspacioAereo.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormEspacioAereo.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormEspacioAereo.cs*",
-              "RelativeToolTip": "Formularios\\FormEspacioAereo.cs*",
-              "ViewState": "AgIAAD8BAAAAAAAAAAAEwAAAAAAAAAAAAAAAAA==",
+              "Title": "FormCompanias.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.Designer.cs",
+              "RelativeDocumentMoniker": "Formularios\\FormCompanias.Designer.cs",
+              "ToolTip": "C:\\Users\\palo\\source\\repos\\ProyectoInfoII\\Formularios\\FormCompanias.Designer.cs",
+              "RelativeToolTip": "Formularios\\FormCompanias.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T14:17:11.986Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "FlightPlan.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\FlightPlan.cs",
-              "RelativeDocumentMoniker": "FlightLib\\FlightPlan.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\FlightPlan.cs",
-              "RelativeToolTip": "FlightLib\\FlightPlan.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAzwBQAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T14:31:17.923Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "FormAddConfig.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormAddConfig.cs",
-              "RelativeDocumentMoniker": "Formularios\\FormAddConfig.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\Formularios\\FormAddConfig.cs",
-              "RelativeToolTip": "Formularios\\FormAddConfig.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAswCYAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T14:31:17.931Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "GestionUsuarios.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\GestionUsuarios\\GestionUsuarios.cs",
-              "RelativeDocumentMoniker": "GestionUsuarios\\GestionUsuarios.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\GestionUsuarios\\GestionUsuarios.cs",
-              "RelativeToolTip": "GestionUsuarios\\GestionUsuarios.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAIwCEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T16:52:37.447Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "FlightPlanList.cs",
-              "DocumentMoniker": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\FlightPlanList.cs",
-              "RelativeDocumentMoniker": "FlightLib\\FlightPlanList.cs",
-              "ToolTip": "C:\\Users\\radma\\OneDrive\\Desktop\\info final\\FlightLib\\FlightPlanList.cs",
-              "RelativeToolTip": "FlightLib\\FlightPlanList.cs",
-              "ViewState": "AgIAAIQAAAAAAAAAAIAwwPYAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T14:31:17.931Z",
-              "OwnerCaption": "%2"
+              "WhenOpened": "2026-12-13T13:50:07.808Z",
+              "EditorCaption": ""
             }
           ]
         }

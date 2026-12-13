@@ -13,7 +13,7 @@ namespace Formularios
         // recibe el vuelo que hay que mostrar
         public void SetFlightPlan(FlightPlan f)
         {
-           this.myflight = f;
+            this.myflight = f;
         }
 
         public FlightInfo()
@@ -21,46 +21,39 @@ namespace Formularios
             InitializeComponent();
         }
 
-        // pone en las casillas los datos del vuelo y el contacto de su compañía
+        // pone en las casillas los datos del vuelo y el telefono y email de su compañia
         private void FlightInfo_Load(object sender, EventArgs e)
         {
-            Xbox.Text = Convert.ToString(myflight.GetCurrentPosition().GetX());
-            Ybox.Text = Convert.ToString(myflight.GetCurrentPosition().GetY());
+            Xbox.Text = Convert.ToString(Math.Round(myflight.GetCurrentPosition().GetX(), 2));
+            Ybox.Text = Convert.ToString(Math.Round(myflight.GetCurrentPosition().GetY(), 2));
             Speedbox.Text = Convert.ToString(myflight.GetVelocidad());
             compañiaBox.Text = myflight.GetCompañia();
 
             GestionCompanias gestion = new GestionCompanias();
             if (gestion.Iniciar() == -1)
             {
-                telefonoBox.Text = "No registrada";
-                emailBox.Text = "No registrada";
+                telefonoBox.Text = "Sin base de datos";
+                emailBox.Text = "Sin base de datos";
                 return;
             }
+            Compania compania = gestion.BuscarCompania(myflight.GetCompañia());
+            gestion.Cerrar();
 
-            try
+            if (compania == null)
             {
-                Compania compania = gestion.BuscarCompania(myflight.GetCompañia());
-                if (compania == null)
-                {
-                    telefonoBox.Text = "No registrada";
-                    emailBox.Text = "No registrada";
-                }
-                else
-                {
-                    telefonoBox.Text = Convert.ToString(compania.GetTelefono());
-                    emailBox.Text = compania.GetEmail();
-                }
+                telefonoBox.Text = "No registrada";
+                emailBox.Text = "No registrada";
             }
-            finally
+            else
             {
-                gestion.Cerrar();
+                telefonoBox.Text = compania.GetTelefono();
+                emailBox.Text = compania.GetEmail();
             }
         }
 
         // cierra la ventana
         private void button1_Click(object sender, EventArgs e)
         {
-            
             this.Close();
         }
     }

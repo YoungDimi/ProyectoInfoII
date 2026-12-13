@@ -8,7 +8,6 @@ C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.Form
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormDistanciasVuelos.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.Principal.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormAddConfig.resources
-C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormAddFlightPlans.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormEspacioAereo.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.Properties.Resources.resources
 C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.csproj.GenerateResource.cache
@@ -170,3 +169,9 @@ C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.csp
 C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formular.9034CDC0.Up2Date
 C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.exe
 C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.pdb
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\bin\Debug\GestionUsuarios.dll
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\bin\Debug\System.Data.SQLite.dll
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\bin\Debug\GestionUsuarios.pdb
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormCompanias.resources
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormLogin.resources
+C:\Users\palo\source\repos\ProyectoInfoII\Formularios\obj\Debug\Formularios.FormHistorial.resources

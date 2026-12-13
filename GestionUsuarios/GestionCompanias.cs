@@ -1,77 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.SQLite;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using System.Data;
+using System.Data.SQLite;
 using System.IO;
 using FlightLib;
-
+using System;
 namespace GestionUsuarios
 {
+    // funciones de la tabla de compañias de la base de datos
     public class GestionCompanias
     {
         SQLiteConnection cnx;
 
         // abre la base de datos
         // devuelve 0 si va bien y -1 si no encuentra el fichero
-        // también crea la tabla de compañías si no existe
         public int Iniciar()
         {
-            string ruta = GestionUsuarios.ObtenerRutaBaseDatos();
-            if (ruta == null)
+            string ruta = "..\\..\\..\\BaseDatos\\datos.db";
+
+            if (File.Exists(ruta) == false)
                 return -1;
 
             string dataSource = "Data Source=" + ruta;
             cnx = new SQLiteConnection(dataSource);
             cnx.Open();
-
-            string query = "CREATE TABLE IF NOT EXISTS companias (nombre TEXT PRIMARY KEY, telefono TEXT NOT NULL, email TEXT NOT NULL)";
-            using (SQLiteCommand cmd = new SQLiteCommand(query, cnx))
-                cmd.ExecuteNonQuery();
-
-            MigrarTelefonoATexto();
             return 0;
-        }
-
-        private void MigrarTelefonoATexto()
-        {
-            string tipoTelefono = null;
-            using (SQLiteCommand cmd = new SQLiteCommand("PRAGMA table_info(companias)", cnx))
-            using (SQLiteDataReader reader = cmd.ExecuteReader())
-            {
-                while (reader.Read())
-                {
-                    if (string.Equals(reader["name"].ToString(), "telefono", StringComparison.OrdinalIgnoreCase))
-                    {
-                        tipoTelefono = reader["type"].ToString();
-                        break;
-                    }
-                }
-            }
-
-            if (string.Equals(tipoTelefono, "TEXT", StringComparison.OrdinalIgnoreCase))
-                return;
-
-            using (SQLiteTransaction transaccion = cnx.BeginTransaction())
-            {
-                EjecutarComando("ALTER TABLE companias RENAME TO companias_legacy", transaccion);
-                EjecutarComando(
-                    "CREATE TABLE companias (nombre TEXT PRIMARY KEY, telefono TEXT NOT NULL, email TEXT NOT NULL)",
-                    transaccion);
-                EjecutarComando(
-                    "INSERT INTO companias (nombre, telefono, email) SELECT nombre, CAST(telefono AS TEXT), email FROM companias_legacy",
-                    transaccion);
-                EjecutarComando("DROP TABLE companias_legacy", transaccion);
-                transaccion.Commit();
-            }
-        }
-
-        private void EjecutarComando(string sql, SQLiteTransaction transaccion)
-        {
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx, transaccion))
-                cmd.ExecuteNonQuery();
         }
 
         // cierra la base de datos
@@ -80,122 +32,135 @@ namespace GestionUsuarios
             cnx.Close();
         }
 
-        // comprueba si existe una compañía con el nombre dado
+        // devuelve true si ya hay una compañia con ese nombre
         public bool ExisteCompania(string nombre)
         {
-            const string sql = "SELECT COUNT(*) FROM companias WHERE nombre = @nombre COLLATE NOCASE";
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
-            {
-                cmd.Parameters.AddWithValue("@nombre", nombre);
-                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
-            }
-        }
-
-        // busca una compañía por su nombre; devuelve null si no está registrada
-        public Compania BuscarCompania(string nombre)
-        {
-            const string sql = "SELECT nombre, telefono, email FROM companias WHERE nombre = @nombre COLLATE NOCASE";
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
-            {
-                cmd.Parameters.AddWithValue("@nombre", nombre);
-                using (SQLiteDataReader reader = cmd.ExecuteReader())
-                {
-                    if (!reader.Read())
-                        return null;
-
-                    return new Compania(
-                        reader["nombre"].ToString(),
-                        reader["telefono"].ToString(),
-                        reader["email"].ToString());
-                }
-            }
-        }
-
-        // añade una compañía a la base de datos
-        // devuelve 0 si se añade correctamente y -1 si ya existe una compañía con ese nombre
-        public int AñadirCompania(string nombre, string telefono, string email)
-        {
-            if (ExisteCompania(nombre))
-                return -1;
-
-            const string sql = "INSERT INTO companias (nombre, telefono, email) VALUES (@nombre, @telefono, @email)";
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
-            {
-                cmd.Parameters.AddWithValue("@nombre", nombre);
-                cmd.Parameters.AddWithValue("@telefono", telefono);
-                cmd.Parameters.AddWithValue("@email", email);
-                return cmd.ExecuteNonQuery() == 1 ? 0 : -1;
-            }
-        }
-
-        // importa compañías en una transacción e ignora las que ya están registradas
-        public int AñadirCompanias(List<Compania> companias)
-        {
-            int añadidas = 0;
-            using (SQLiteTransaction transaccion = cnx.BeginTransaction())
-            {
-                const string sql = "INSERT INTO companias (nombre, telefono, email) " +
-                    "SELECT @nombre, @telefono, @email " +
-                    "WHERE NOT EXISTS (SELECT 1 FROM companias WHERE nombre = @nombre COLLATE NOCASE)";
-
-                for (int i = 0; i < companias.Count; i++)
-                {
-                    using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx, transaccion))
-                    {
-                        cmd.Parameters.AddWithValue("@nombre", companias[i].GetNombre());
-                        cmd.Parameters.AddWithValue("@telefono", companias[i].GetTelefono());
-                        cmd.Parameters.AddWithValue("@email", companias[i].GetEmail());
-                        añadidas += cmd.ExecuteNonQuery();
-                    }
-                }
-
-                transaccion.Commit();
-            }
-
-            return añadidas;
-        }
-
-        // elimina una compañía de la base de datos, si se elimina devuelve true, si no devuelve false
-        public bool EliminarCompania(string nombre)
-        {
-            const string sql = "DELETE FROM companias WHERE nombre = @nombre COLLATE NOCASE";
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
-            {
-                cmd.Parameters.AddWithValue("@nombre", nombre);
-                return cmd.ExecuteNonQuery() > 0;
-            }
-        }
-
-        // devuelve una lista con todas las compañías en la base de datos
-        public List<Compania> ListaCompanias()
-        { 
-            List<Compania> lista = new List<Compania>();
-
             DataTable dt = new DataTable();
-            string sql = "SELECT nombre, telefono, email FROM companias ORDER BY nombre COLLATE NOCASE";
+            string sql = "SELECT * FROM companias WHERE nombre='" + nombre + "'";
             SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, cnx);
             adp.Fill(dt);
 
-            int i = 0;
-            while (i < dt.Rows.Count)
+            if (dt.Rows.Count > 0)
+                return true;
+            else
+                return false;
+        }
+
+        // devuelve la compañia con ese nombre, null si no esta en la base de datos
+        public Compania BuscarCompania(string nombre)
+        {
+            DataTable dt = new DataTable();
+            string sql = "SELECT * FROM companias WHERE nombre='" + nombre + "'";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, cnx);
+            adp.Fill(dt);
+
+            if (dt.Rows.Count == 0)
+                return null;
+
+            string telefono = dt.Rows[0]["telefono"].ToString();
+            string email = dt.Rows[0]["email"].ToString();
+            return new Compania(nombre, telefono, email);
+        }
+
+        // añade una compañia nueva
+        // devuelve 0 si va bien y -1 si ya existe o no se ha podido añadir
+        public int AñadirCompania(string nombre, string telefono, string email)
+        {
+            if (ExisteCompania(nombre) == true)
+                return -1;
+
+            string sql = "INSERT INTO companias VALUES ('" + nombre + "', '" + telefono + "', '" + email + "')";
+            SQLiteCommand command = new SQLiteCommand(sql, cnx);
+            int filas = command.ExecuteNonQuery();
+
+            if (filas == 1)
+                return 0;
+            else
+                return -1;
+        }
+
+        // añade las compañias de la lista que no esten ya
+        // devuelve cuantas se han añadido
+        public int AñadirCompanias(List<Compania> companias)
+        {
+            int añadidas = 0;
+            for (int i = 0; i < companias.Count; i++)
+            {
+                Compania c = companias[i];
+                if (AñadirCompania(c.GetNombre(), c.GetTelefono(), c.GetEmail()) == 0)
+                    añadidas++;
+            }
+            return añadidas;
+        }
+
+        // borra la compañia con ese nombre
+        // devuelve true si se ha borrado y false si no existia
+        public bool EliminarCompania(string nombre)
+        {
+            string sql = "DELETE FROM companias WHERE nombre='" + nombre + "'";
+            SQLiteCommand command = new SQLiteCommand(sql, cnx);
+            int filas = command.ExecuteNonQuery();
+
+            if (filas > 0)
+                return true;
+            else
+                return false;
+        }
+
+        // devuelve una lista con todas las compañias ordenadas por nombre
+        public List<Compania> ListaCompanias()
+        {
+            List<Compania> lista = new List<Compania>();
+
+            DataTable dt = new DataTable();
+            string sql = "SELECT * FROM companias ORDER BY nombre";
+            SQLiteDataAdapter adp = new SQLiteDataAdapter(sql, cnx);
+            adp.Fill(dt);
+
+            for (int i = 0; i < dt.Rows.Count; i++)
             {
                 string nombre = dt.Rows[i]["nombre"].ToString();
                 string telefono = dt.Rows[i]["telefono"].ToString();
                 string email = dt.Rows[i]["email"].ToString();
-                Compania c = new Compania(nombre, telefono, email);
-                lista.Add(c);
-                i++;
+                lista.Add(new Compania(nombre, telefono, email));
             }
             return lista;
         }
+
+        // borra todas las compañias de la tabla
         public void EliminarTodasLasCompanias()
         {
-            const string sql = "DELETE FROM companias";
-            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
-            {
-                cmd.ExecuteNonQuery();
-            }
+            string sql = "DELETE FROM companias";
+            SQLiteCommand command = new SQLiteCommand(sql, cnx);
+            command.ExecuteNonQuery();
         }
+        // escribe en un fichero cada cambio de velocidad con el telefono y email de su compañia
+        // la base de datos tiene que estar abierta (Iniciar) antes de llamarlo
+        public void GuardarInformeCambios(List<CambioVelocidad> cambios, string ruta)
+        {
+            StreamWriter W = new StreamWriter(ruta);
+            W.WriteLine("CAMBIOS DE VELOCIDAD PARA RESOLVER CONFLICTOS");
+            W.WriteLine("");
 
+            for (int i = 0; i < cambios.Count; i++)
+            {
+                CambioVelocidad c = cambios[i];
+                string telefono = "no registrada";
+                string email = "no registrada";
+                Compania compania = BuscarCompania(c.GetCompania());
+                if (compania != null)
+                {
+                    telefono = compania.GetTelefono();
+                    email = compania.GetEmail();
+                }
+
+                W.WriteLine("Vuelo " + c.GetIdVuelo() + " (" + c.GetCompania() + ")");
+                W.WriteLine("   Hora del cambio: " + c.GetFechaHora());
+                W.WriteLine("   Velocidad: " + Math.Round(c.GetVelocidadAnterior(), 2) + " -> " + Math.Round(c.GetVelocidadNueva(), 2));
+                W.WriteLine("   Contacto: teléfono " + telefono + ", email " + email);
+                W.WriteLine("");
+            }
+            W.Close();
+        }
     }
 }

@@ -1,400 +1,259 @@
-﻿using GestionUsuarios;
+﻿using FlightLib;
+using GestionUsuarios;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Net.Mail;
 using System.IO;
-using FlightLib;
+using System.Windows.Forms;
 
 namespace Formularios
 {
+    // ventana para ver, añadir y borrar las compañias de la base de datos
     public partial class FormCompanias : Form
     {
         public FormCompanias()
         {
             InitializeComponent();
         }
-        // al cargar la ventana se rellena la lista con las compañías de la base de datos
-        private void FormCompanias_Load(object sender, EventArgs e)
-        {
-            ConfigurarGrid();
-            RecargarLista();
-        }
 
-        // define las columnas del grid y propiedades de visualización
-        // solo se ejecuta una vez al cargar la ventana
-        private void ConfigurarGrid()
+        // al abrir prepara las columnas de la tabla y la rellena
+        private void FormCompanias_Load(object sender, EventArgs e)
         {
             gridCompanias.AllowUserToAddRows = false;
             gridCompanias.ReadOnly = true;
             gridCompanias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             gridCompanias.MultiSelect = false;
             gridCompanias.ColumnCount = 3;
-            gridCompanias.Columns[0].HeaderText = "Nombre";
-            gridCompanias.Columns[1].HeaderText = "Teléfono";
-            gridCompanias.Columns[2].HeaderText = "Email";
+            gridCompanias.Columns[0].Name = "Nombre";
+            gridCompanias.Columns[1].Name = "Teléfono";
+            gridCompanias.Columns[2].Name = "Email";
+
+            RecargarLista();
         }
 
-        // lee la lista de compañías de la base de datos y la muestra en el grid
+        // lee las compañias de la base de datos y las pone en la tabla
         private void RecargarLista()
         {
             GestionCompanias gestion = new GestionCompanias();
             if (gestion.Iniciar() == -1)
             {
-                MessageBox.Show("No se ha encontrado la base de datos.", "Error");
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
                 return;
             }
+            List<Compania> companias = gestion.ListaCompanias();
+            gestion.Cerrar();
 
-            List<Compania> companias;
-            try
-            {
-                companias = gestion.ListaCompanias();
-            }
-            finally
-            {
-                gestion.Cerrar();
-            }
-
-            gridCompanias.Rows.Clear();
+            gridCompanias.RowCount = companias.Count;
             for (int i = 0; i < companias.Count; i++)
             {
-                gridCompanias.Rows.Add(companias[i].GetNombre(), 
-                                       companias[i].GetTelefono(), 
-                                       companias[i].GetEmail());
+                gridCompanias.Rows[i].Cells[0].Value = companias[i].GetNombre();
+                gridCompanias.Rows[i].Cells[1].Value = companias[i].GetTelefono();
+                gridCompanias.Rows[i].Cells[2].Value = companias[i].GetEmail();
             }
         }
 
-        // añade la compañía puesta en los campos de texto a la base de datos y recarga el grid
+        // devuelve true si el nombre no esta vacio y no lleva comillas ni punto y coma
+        private bool NombreValido(string nombre)
+        {
+            if (nombre == "")
+                return false;
+            if (nombre.Contains("'") || nombre.Contains(";"))
+                return false;
+            return true;
+        }
+
+        // devuelve true si el telefono solo tiene cifras y espacios (y un + al principio)
+        // y por lo menos 9 cifras
+        private bool TelefonoValido(string telefono)
+        {
+            int cifras = 0;
+            for (int i = 0; i < telefono.Length; i++)
+            {
+                char c = telefono[i];
+                if (c >= '0' && c <= '9')
+                    cifras++;
+                else if (c != ' ' && !(c == '+' && i == 0))
+                    return false;
+            }
+
+            if (cifras >= 9)
+                return true;
+            else
+                return false;
+        }
+
+        // devuelve true si el email tiene @ y punto, y no lleva espacios, comillas ni punto y coma
+        private bool EmailValido(string email)
+        {
+            if (email.Contains("@") == false || email.Contains(".") == false)
+                return false;
+            if (email.Contains(" ") || email.Contains("'") || email.Contains(";"))
+                return false;
+            return true;
+        }
+
+        // añade la compañia escrita en las casillas
         private void añadirButton_Click(object sender, EventArgs e)
         {
-            string nombre = nombreBox.Text.Trim();
-            string telefono = telefonoBox.Text.Trim();
-            string email = emailBox.Text.Trim();
+            string nombre = nombreBox.Text;
+            string telefono = telefonoBox.Text;
+            string email = emailBox.Text;
 
-            if (!NombreValido(nombre))
+            if (NombreValido(nombre) == false)
             {
-                MessageBox.Show("Introduce un nombre de compañía válido (letras, números y separadores habituales).", "Error");
-                nombreBox.Focus();
+                MessageBox.Show("Escribe el nombre de la compañía (sin comillas ni punto y coma).");
                 return;
             }
-
-            if (!TelefonoValido(telefono))
+            if (TelefonoValido(telefono) == false)
             {
-                MessageBox.Show("Introduce un teléfono válido: de 7 a 15 cifras, con prefijo internacional opcional.", "Error");
-                telefonoBox.Focus();
+                MessageBox.Show("El teléfono tiene que tener al menos 9 cifras (puede llevar espacios y un + al principio).");
                 return;
             }
-
-            if (!EmailValido(email))
+            if (EmailValido(email) == false)
             {
-                MessageBox.Show("Introduce una dirección de email válida.", "Error");
-                emailBox.Focus();
+                MessageBox.Show("Escribe un email válido, por ejemplo info@iberia.es");
                 return;
             }
 
             GestionCompanias gestion = new GestionCompanias();
             if (gestion.Iniciar() == -1)
             {
-                MessageBox.Show("No se ha encontrado la base de datos.", "Error");
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
+                return;
+            }
+            int res = gestion.AñadirCompania(nombre, telefono, email);
+            gestion.Cerrar();
+
+            if (res == -1)
+            {
+                MessageBox.Show("Ya existe una compañía con ese nombre.");
                 return;
             }
 
-            int resultado;
-            try
-            {
-                resultado = gestion.AñadirCompania(nombre, telefono, email);
-            }
-            finally
-            {
-                gestion.Cerrar();
-            }
-
-            if (resultado == -1)
-            {
-                MessageBox.Show("Ya existe una compañía con ese nombre.", "Error");
-                return;
-            }
-
-            MessageBox.Show("Compañía añadida correctamente.", "Éxito");
-            nombreBox.Clear();
-            telefonoBox.Clear();
-            emailBox.Clear();
+            MessageBox.Show("Compañía añadida.");
+            nombreBox.Text = "";
+            telefonoBox.Text = "";
+            emailBox.Text = "";
             RecargarLista();
         }
-        private bool NombreValido(string nombre)
-        {
-            if (nombre.Length == 0 || nombre.Length > 100)
-                return false;
 
-            bool contieneLetra = false;
-            for (int i = 0; i < nombre.Length; i++)
-            {
-                char caracter = nombre[i];
-                if (char.IsLetter(caracter))
-                {
-                    contieneLetra = true;
-                    continue;
-                }
-
-                if (char.IsDigit(caracter) || caracter == '.' || caracter == ',' ||
-                    caracter == '&' || caracter == '\'' || caracter == '’' ||
-                    caracter == '-' || caracter == '(' || caracter == ')' ||
-                    (caracter == ' ' && i > 0 && nombre[i - 1] != ' '))
-                    continue;
-
-                return false;
-            }
-
-            return contieneLetra;
-        }
-
-        private bool TelefonoValido(string telefono)
-        {
-            if (telefono.Length == 0 || telefono.Length > 25)
-                return false;
-
-            int cifras = 0;
-            bool parentesisAbierto = false;
-            bool parentesisUsado = false;
-            if (!char.IsDigit(telefono[0]) && telefono[0] != '+')
-                return false;
-
-            if (!char.IsDigit(telefono[telefono.Length - 1]))
-                return false;
-
-            for (int i = 0; i < telefono.Length; i++)
-            {
-                char caracter = telefono[i];
-                if (caracter >= '0' && caracter <= '9')
-                {
-                    cifras++;
-                    continue;
-                }
-
-                if (caracter == '+' && i == 0)
-                    continue;
-
-                if (caracter == '(' && !parentesisAbierto && !parentesisUsado)
-                {
-                    parentesisAbierto = true;
-                    parentesisUsado = true;
-                    continue;
-                }
-
-                if (caracter == ')' && parentesisAbierto)
-                {
-                    parentesisAbierto = false;
-                    continue;
-                }
-
-                if (caracter == ' ' || caracter == '-' || caracter == '.')
-                    continue;
-
-                return false;
-            }
-
-            return !parentesisAbierto && cifras >= 7 && cifras <= 15;
-        }
-
-        private bool EmailValido(string email)
-        {
-            if (email.Length == 0 || email.Length > 254)
-                return false;
-
-            try
-            {
-                MailAddress direccion = new MailAddress(email);
-                return direccion.Address == email && email.IndexOf(' ') < 0;
-            }
-            catch (FormatException)
-            {
-                return false;
-            }
-        }
-
+        // lee un fichero con una compañia por linea (nombre;telefono;email) y las añade
+        // si alguna linea esta mal no añade ninguna
         private void importarButton_Click(object sender, EventArgs e)
         {
-            using (OpenFileDialog dialogo = new OpenFileDialog())
+            OpenFileDialog dialogo = new OpenFileDialog();
+            dialogo.Filter = "Archivos de texto (*.txt)|*.txt";
+            dialogo.Title = "Selecciona el fichero de compañías (nombre;teléfono;email)";
+
+            if (dialogo.ShowDialog() != DialogResult.OK)
+                return;
+
+            List<Compania> companias = new List<Compania>();
+            try
             {
-                dialogo.Filter = "Archivos de compañías (*.txt;*.csv)|*.txt;*.csv|Todos los archivos (*.*)|*.*";
-                dialogo.Title = "Selecciona el fichero de compañías";
-                if (dialogo.ShowDialog(this) != DialogResult.OK)
-                    return;
-
-                string[] lineas;
-                try
+                StreamReader R = new StreamReader(dialogo.FileName);
+                string linea = R.ReadLine();
+                int numLinea = 1;
+                while (linea != null)
                 {
-                    lineas = File.ReadAllLines(dialogo.FileName);
-                }
-                catch (IOException ex)
-                {
-                    MessageBox.Show("No se pudo leer el fichero: " + ex.Message, "Error");
-                    return;
-                }
-                catch (UnauthorizedAccessException ex)
-                {
-                    MessageBox.Show("No se pudo acceder al fichero: " + ex.Message, "Error");
-                    return;
-                }
-
-                List<Compania> companias = new List<Compania>();
-                HashSet<string> nombres = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                bool primeraLineaConDatos = true;
-
-                for (int i = 0; i < lineas.Length; i++)
-                {
-                    string linea = lineas[i].Trim();
-                    if (linea.Length == 0)
-                        continue;
-
-                    string[] campos = linea.Split(';');
-                    if (primeraLineaConDatos && EsCabeceraCompanias(campos))
+                    if (linea != "")
                     {
-                        primeraLineaConDatos = false;
-                        continue;
+                        string[] trozos = linea.Split(';');
+                        if (trozos.Length != 3 || NombreValido(trozos[0]) == false || TelefonoValido(trozos[1]) == false || EmailValido(trozos[2]) == false)
+                        {
+                            R.Close();
+                            MessageBox.Show("Error en la línea " + numLinea + ". No se ha importado ninguna compañía.");
+                            return;
+                        }
+                        companias.Add(new Compania(trozos[0], trozos[1], trozos[2]));
                     }
-                    primeraLineaConDatos = false;
-
-                    if (campos.Length != 3)
-                    {
-                        MessageBox.Show("Línea " + (i + 1) + ": se esperaban tres campos separados por punto y coma (nombre;teléfono;email). No se importó ningún dato.", "Fichero no válido");
-                        return;
-                    }
-
-                    string nombre = campos[0].Trim();
-                    string telefono = campos[1].Trim();
-                    string email = campos[2].Trim();
-                    if (!NombreValido(nombre) || !TelefonoValido(telefono) || !EmailValido(email))
-                    {
-                        MessageBox.Show("Línea " + (i + 1) + ": el nombre, teléfono o email no tiene un formato válido. No se importó ningún dato.", "Fichero no válido");
-                        return;
-                    }
-
-                    if (!nombres.Add(nombre))
-                    {
-                        MessageBox.Show("Línea " + (i + 1) + ": el nombre de compañía aparece más de una vez. No se importó ningún dato.", "Fichero no válido");
-                        return;
-                    }
-
-                    companias.Add(new Compania(nombre, telefono, email));
+                    linea = R.ReadLine();
+                    numLinea++;
                 }
-
-                if (companias.Count == 0)
-                {
-                    MessageBox.Show("El fichero no contiene compañías para importar.", "Sin datos");
-                    return;
-                }
-
-                GestionCompanias gestion = new GestionCompanias();
-                if (gestion.Iniciar() == -1)
-                {
-                    MessageBox.Show("No se ha encontrado la base de datos.", "Error");
-                    return;
-                }
-
-                int añadidas;
-                try
-                {
-                    añadidas = gestion.AñadirCompanias(companias);
-                }
-                finally
-                {
-                    gestion.Cerrar();
-                }
-
-                RecargarLista();
-                MessageBox.Show(
-                    "Importación completada. Compañías añadidas: " + añadidas + ". Ya registradas y omitidas: " + (companias.Count - añadidas) + ".",
-                    "Importación completada");
+                R.Close();
             }
+            catch (Exception)
+            {
+                MessageBox.Show("No se ha podido leer el fichero.");
+                return;
+            }
+
+            if (companias.Count == 0)
+            {
+                MessageBox.Show("El fichero no tiene ninguna compañía.");
+                return;
+            }
+
+            GestionCompanias gestion = new GestionCompanias();
+            if (gestion.Iniciar() == -1)
+            {
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
+                return;
+            }
+            int añadidas = gestion.AñadirCompanias(companias);
+            gestion.Cerrar();
+
+            RecargarLista();
+            MessageBox.Show("Se han añadido " + añadidas + " compañías. Las que ya existían no se han repetido.");
         }
 
-        private bool EsCabeceraCompanias(string[] campos)
-        {
-            return campos.Length == 3 &&
-                string.Equals(campos[0].Trim(), "nombre", StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(campos[1].Trim(), "telefono", StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(campos[2].Trim(), "email", StringComparison.OrdinalIgnoreCase);
-        }
-
-        // elimina la compañía seleccionada en el grid de la base de datos y recarga el grid
+        // borra la compañia seleccionada en la tabla, despues de preguntar
         private void quitarButton_Click(object sender, EventArgs e)
         {
             if (gridCompanias.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Selecciona una compañía para eliminar.", "Error");
-                return;
-            }
-
-            DialogResult confirmacion = MessageBox.Show(
-                "¿Quieres eliminar la compañía seleccionada?",
-                "Confirmar eliminación",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-            if (confirmacion != DialogResult.Yes)
-                return;
-
-            GestionCompanias gestion = new GestionCompanias();
-            if (gestion.Iniciar() == -1)
-            {
-                MessageBox.Show("No se ha encontrado la base de datos.", "Error");
+                MessageBox.Show("Selecciona en la tabla la compañía que quieres borrar.");
                 return;
             }
 
             string nombre = gridCompanias.SelectedRows[0].Cells[0].Value.ToString();
-            bool eliminada;
-            try
-            {
-                eliminada = gestion.EliminarCompania(nombre);
-            }
-            finally
-            {
-                gestion.Cerrar();
-            }
-
-            if (eliminada)
-            {
-                MessageBox.Show("Compañía eliminada correctamente.", "Éxito");
-                RecargarLista();
-            }
-            else
-            {
-                MessageBox.Show("No se ha podido eliminar la compañía.", "Error");
-            }
-        }
-
-        private void quitarTodoButton_Click(object sender, EventArgs e)
-        {
-            if (gridCompanias.Rows.Count == 0)
-            {
-                MessageBox.Show("No hay compañías para eliminar.", "Error");
+            DialogResult respuesta = MessageBox.Show("¿Seguro que quieres borrar " + nombre + "?", "Borrar compañía", MessageBoxButtons.YesNo);
+            if (respuesta != DialogResult.Yes)
                 return;
-            }
 
             GestionCompanias gestion = new GestionCompanias();
             if (gestion.Iniciar() == -1)
             {
-                MessageBox.Show("No se ha encontrado la base de datos.", "Error");
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
+                return;
+            }
+            bool borrada = gestion.EliminarCompania(nombre);
+            gestion.Cerrar();
+
+            if (borrada == true)
+            {
+                MessageBox.Show("Compañía borrada.");
+                RecargarLista();
+            }
+            else
+            {
+                MessageBox.Show("No se ha podido borrar la compañía.");
+            }
+        }
+
+        // borra todas las compañias, despues de preguntar
+        private void quitarTodoButton_Click(object sender, EventArgs e)
+        {
+            if (gridCompanias.RowCount == 0)
+            {
+                MessageBox.Show("No hay compañías para borrar.");
                 return;
             }
 
-            try
+            DialogResult respuesta = MessageBox.Show("¿Seguro que quieres borrar TODAS las compañías?", "Borrar todas", MessageBoxButtons.YesNo);
+            if (respuesta != DialogResult.Yes)
+                return;
+
+            GestionCompanias gestion = new GestionCompanias();
+            if (gestion.Iniciar() == -1)
             {
-                gestion.EliminarTodasLasCompanias();
-                MessageBox.Show("Todas las compañías eliminadas.", "Éxito");
+                MessageBox.Show("No se encuentra la base de datos (BaseDatos\\datos.db).");
+                return;
             }
-            finally
-            {
-                gestion.Cerrar();
-            }
+            gestion.EliminarTodasLasCompanias();
+            gestion.Cerrar();
 
             RecargarLista();
+            MessageBox.Show("Se han borrado todas las compañías.");
         }
     }
 }

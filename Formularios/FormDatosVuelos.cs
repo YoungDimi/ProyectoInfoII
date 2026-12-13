@@ -1,12 +1,11 @@
 ﻿using FlightLib;
 using GestionUsuarios;
 using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace Formularios
 {
-    // tabla con los datos de todos los vuelos
+    // tabla con los datos de todos los vuelos y el contacto de su compañia
     public partial class FormDatosVuelos : Form
     {
         FlightPlanList lista;
@@ -28,6 +27,8 @@ namespace Formularios
             tablaDatos.AllowUserToAddRows = false;
             tablaDatos.ReadOnly = true;
             tablaDatos.ColumnCount = 7;
+            tablaDatos.RowCount = lista.GetNumber();
+
             tablaDatos.Columns[0].Name = "Vuelo";
             tablaDatos.Columns[1].Name = "Compañía";
             tablaDatos.Columns[2].Name = "Teléfono";
@@ -36,44 +37,40 @@ namespace Formularios
             tablaDatos.Columns[5].Name = "Posición final (X, Y)";
             tablaDatos.Columns[6].Name = "Velocidad";
 
-            Dictionary<string, Compania> companias = new Dictionary<string, Compania>(StringComparer.OrdinalIgnoreCase);
+            // abrimos la base de datos una sola vez para todos los vuelos
             GestionCompanias gestion = new GestionCompanias();
+            bool baseAbierta = false;
             if (gestion.Iniciar() == 0)
-            {
-                try
-                {
-                    List<Compania> registradas = gestion.ListaCompanias();
-                    for (int i = 0; i < registradas.Count; i++)
-                        companias[registradas[i].GetNombre()] = registradas[i];
-                }
-                finally
-                {
-                    gestion.Cerrar();
-                }
-            }
+                baseAbierta = true;
 
-            tablaDatos.Rows.Clear();
             for (int i = 0; i < lista.GetNumber(); i++)
             {
                 FlightPlan f = lista.GetFlightPlan(i);
-                string telefono = "No registrada";
-                string email = "No registrada";
-                Compania compania;
-                if (companias.TryGetValue(f.GetCompañia(), out compania))
+                tablaDatos.Rows[i].Cells[0].Value = f.GetId();
+                tablaDatos.Rows[i].Cells[1].Value = f.GetCompañia();
+
+                Compania compania = null;
+                if (baseAbierta == true)
+                    compania = gestion.BuscarCompania(f.GetCompañia());
+
+                if (compania == null)
                 {
-                    telefono = compania.GetTelefono();
-                    email = compania.GetEmail();
+                    tablaDatos.Rows[i].Cells[2].Value = "No registrada";
+                    tablaDatos.Rows[i].Cells[3].Value = "No registrada";
+                }
+                else
+                {
+                    tablaDatos.Rows[i].Cells[2].Value = compania.GetTelefono();
+                    tablaDatos.Rows[i].Cells[3].Value = compania.GetEmail();
                 }
 
-                tablaDatos.Rows.Add(
-                    f.GetId(),
-                    f.GetCompañia(),
-                    telefono,
-                    email,
-                    "(" + Math.Round(f.GetCurrentPosition().GetX(), 3) + ", " + Math.Round(f.GetCurrentPosition().GetY(), 3) + ")",
-                    "(" + Math.Round(f.GetFinalPosition().GetX(), 3) + ", " + Math.Round(f.GetFinalPosition().GetY(), 3) + ")",
-                    f.GetVelocidad());
+                tablaDatos.Rows[i].Cells[4].Value = "(" + Math.Round(f.GetCurrentPosition().GetX(), 2) + ", " + Math.Round(f.GetCurrentPosition().GetY(), 2) + ")";
+                tablaDatos.Rows[i].Cells[5].Value = "(" + Math.Round(f.GetFinalPosition().GetX(), 2) + ", " + Math.Round(f.GetFinalPosition().GetY(), 2) + ")";
+                tablaDatos.Rows[i].Cells[6].Value = f.GetVelocidad();
             }
+
+            if (baseAbierta == true)
+                gestion.Cerrar();
         }
 
         // al clicar una fila se abre otra ventana con la distancia de ese vuelo a los demas

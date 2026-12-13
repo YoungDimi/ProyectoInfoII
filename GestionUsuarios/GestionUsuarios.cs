@@ -9,28 +9,16 @@ namespace GestionUsuarios
     {
         SQLiteConnection cnx;
 
-        // busca la base de datos desde la carpeta de la aplicación hacia arriba
-        internal static string ObtenerRutaBaseDatos()
-        {
-            DirectoryInfo directorio = new DirectoryInfo(System.AppDomain.CurrentDomain.BaseDirectory);
-            while (directorio != null)
-            {
-                string ruta = Path.Combine(directorio.FullName, "BaseDatos", "datos.db");
-                if (File.Exists(ruta))
-                    return ruta;
-
-                directorio = directorio.Parent;
-            }
-
-            return null;
-        }
+       
+        
 
         // abre la base de datos
         // devuelve 0 si va bien y -1 si no encuentra el fichero
         public int Iniciar()
         {
-            string ruta = ObtenerRutaBaseDatos();
-            if (ruta == null)
+            string ruta = "..\\..\\..\\BaseDatos\\datos.db";
+
+            if (File.Exists(ruta) == false)
                 return -1;
 
             string dataSource = "Data Source=" + ruta;
