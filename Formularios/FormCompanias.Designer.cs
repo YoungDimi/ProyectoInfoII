@@ -37,6 +37,7 @@
             this.emailBox = new System.Windows.Forms.TextBox();
             this.añadirButton = new System.Windows.Forms.Button();
             this.quitarButton = new System.Windows.Forms.Button();
+            this.importarButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.gridCompanias)).BeginInit();
             this.SuspendLayout();
             // 
@@ -80,22 +81,25 @@
             // nombreBox
             // 
             this.nombreBox.Location = new System.Drawing.Point(807, 95);
+            this.nombreBox.MaxLength = 100;
             this.nombreBox.Name = "nombreBox";
-            this.nombreBox.Size = new System.Drawing.Size(100, 22);
+            this.nombreBox.Size = new System.Drawing.Size(140, 22);
             this.nombreBox.TabIndex = 4;
             // 
             // telefonoBox
             // 
             this.telefonoBox.Location = new System.Drawing.Point(807, 141);
+            this.telefonoBox.MaxLength = 25;
             this.telefonoBox.Name = "telefonoBox";
-            this.telefonoBox.Size = new System.Drawing.Size(100, 22);
+            this.telefonoBox.Size = new System.Drawing.Size(140, 22);
             this.telefonoBox.TabIndex = 5;
             // 
             // emailBox
             // 
             this.emailBox.Location = new System.Drawing.Point(807, 182);
+            this.emailBox.MaxLength = 254;
             this.emailBox.Name = "emailBox";
-            this.emailBox.Size = new System.Drawing.Size(100, 22);
+            this.emailBox.Size = new System.Drawing.Size(140, 22);
             this.emailBox.TabIndex = 6;
             // 
             // añadirButton
@@ -109,7 +113,7 @@
             this.añadirButton.Click += new System.EventHandler(this.añadirButton_Click);
             // 
             // quitarButton
-            // 
+            //
             this.quitarButton.Location = new System.Drawing.Point(735, 30);
             this.quitarButton.Name = "quitarButton";
             this.quitarButton.Size = new System.Drawing.Size(162, 47);
@@ -117,12 +121,23 @@
             this.quitarButton.Text = "Quitar compañía (seleccionando fila)";
             this.quitarButton.UseVisualStyleBackColor = true;
             this.quitarButton.Click += new System.EventHandler(this.quitarButton_Click);
-            // 
+            //
+            // importarButton
+            //
+            this.importarButton.Location = new System.Drawing.Point(735, 276);
+            this.importarButton.Name = "importarButton";
+            this.importarButton.Size = new System.Drawing.Size(162, 42);
+            this.importarButton.TabIndex = 9;
+            this.importarButton.Text = "Importar desde archivo";
+            this.importarButton.UseVisualStyleBackColor = true;
+            this.importarButton.Click += new System.EventHandler(this.importarButton_Click);
+            //
             // FormCompanias
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(968, 298);
+            this.ClientSize = new System.Drawing.Size(968, 330);
+            this.Controls.Add(this.importarButton);
             this.Controls.Add(this.quitarButton);
             this.Controls.Add(this.añadirButton);
             this.Controls.Add(this.emailBox);
@@ -152,5 +167,6 @@
         private System.Windows.Forms.TextBox emailBox;
         private System.Windows.Forms.Button añadirButton;
         private System.Windows.Forms.Button quitarButton;
+        private System.Windows.Forms.Button importarButton;
     }
 }

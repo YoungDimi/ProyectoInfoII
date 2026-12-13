@@ -36,11 +36,11 @@
             // 
             this.tablaDatos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.tablaDatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.tablaDatos.Location = new System.Drawing.Point(136, 55);
+            this.tablaDatos.Location = new System.Drawing.Point(12, 12);
             this.tablaDatos.Name = "tablaDatos";
             this.tablaDatos.RowHeadersWidth = 51;
             this.tablaDatos.RowTemplate.Height = 24;
-            this.tablaDatos.Size = new System.Drawing.Size(531, 169);
+            this.tablaDatos.Size = new System.Drawing.Size(1160, 340);
             this.tablaDatos.TabIndex = 0;
             this.tablaDatos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.tablaDatos_CellClick);
             // 
@@ -48,7 +48,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 286);
+            this.ClientSize = new System.Drawing.Size(1184, 364);
             this.Controls.Add(this.tablaDatos);
             this.Name = "FormDatosVuelos";
             this.Text = "FormDatosVuelos";

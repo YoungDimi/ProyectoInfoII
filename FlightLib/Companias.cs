@@ -9,9 +9,9 @@ namespace FlightLib
     public class Compania
     {
         string nombre;
-        int telefono;
+        string telefono;
         string email;
-        public Compania(string nombre, int telefono, string email)
+        public Compania(string nombre, string telefono, string email)
         {
             this.nombre = nombre;
             this.telefono = telefono;
@@ -21,7 +21,7 @@ namespace FlightLib
         {
             return nombre;
         }
-        public int GetTelefono()
+        public string GetTelefono()
         {
             return telefono;
         }

@@ -68,7 +68,7 @@ namespace Formularios
                 // y luego las aplicamos
                 for (int i = 0; i < nuevas.Length; i++)
                 {
-                    lista.GetFlightPlan(i).SetVelocidad(nuevas[i]);
+                    lista.SetVelocidad(i, nuevas[i]);
                 }
 
                 cambiado = true;

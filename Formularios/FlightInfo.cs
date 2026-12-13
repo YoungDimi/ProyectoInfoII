@@ -1,4 +1,5 @@
 ﻿using FlightLib;
+using GestionUsuarios;
 using System;
 using System.Windows.Forms;
 
@@ -20,13 +21,40 @@ namespace Formularios
             InitializeComponent();
         }
 
-        // pone en las casillas la posicion, la velocidad y la compañia del vuelo
+        // pone en las casillas los datos del vuelo y el contacto de su compañía
         private void FlightInfo_Load(object sender, EventArgs e)
         {
             Xbox.Text = Convert.ToString(myflight.GetCurrentPosition().GetX());
             Ybox.Text = Convert.ToString(myflight.GetCurrentPosition().GetY());
             Speedbox.Text = Convert.ToString(myflight.GetVelocidad());
             compañiaBox.Text = myflight.GetCompañia();
+
+            GestionCompanias gestion = new GestionCompanias();
+            if (gestion.Iniciar() == -1)
+            {
+                telefonoBox.Text = "No registrada";
+                emailBox.Text = "No registrada";
+                return;
+            }
+
+            try
+            {
+                Compania compania = gestion.BuscarCompania(myflight.GetCompañia());
+                if (compania == null)
+                {
+                    telefonoBox.Text = "No registrada";
+                    emailBox.Text = "No registrada";
+                }
+                else
+                {
+                    telefonoBox.Text = Convert.ToString(compania.GetTelefono());
+                    emailBox.Text = compania.GetEmail();
+                }
+            }
+            finally
+            {
+                gestion.Cerrar();
+            }
         }
 
         // cierra la ventana

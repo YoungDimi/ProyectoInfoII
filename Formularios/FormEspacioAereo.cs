@@ -1,4 +1,5 @@
 ﻿using FlightLib;
+using GestionUsuarios;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -223,6 +224,13 @@ namespace Formularios
             formDatosVuelos.ShowDialog();
         }
 
+        private void historialVelocidadesButton_Click(object sender, EventArgs e)
+        {
+            FormHistorialCambiosVelocidad historial = new FormHistorialCambiosVelocidad();
+            historial.SetCambios(lista.GetCambiosVelocidad());
+            historial.ShowDialog(this);
+        }
+
         // dice si habra conflicto mas adelante
         private void conflictosButton_Click(object sender, EventArgs e)
         {
@@ -299,6 +307,93 @@ namespace Formularios
             catch (Exception)
             {
                 MessageBox.Show("No se ha podido guardar el fichero.");
+            }
+        }
+    }
+
+    public class FormHistorialCambiosVelocidad : Form
+    {
+        List<FlightPlanList.CambioVelocidad> cambios = new List<FlightPlanList.CambioVelocidad>();
+
+        public FormHistorialCambiosVelocidad()
+        {
+            Text = "Historial de cambios de velocidad";
+            StartPosition = FormStartPosition.CenterParent;
+            Width = 1000;
+            Height = 400;
+            MinimumSize = new Size(800, 300);
+
+            DataGridView tabla = new DataGridView();
+            tabla.Dock = DockStyle.Fill;
+            tabla.ReadOnly = true;
+            tabla.AllowUserToAddRows = false;
+            tabla.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            tabla.ColumnCount = 7;
+            tabla.Columns[0].Name = "Fecha y hora";
+            tabla.Columns[1].Name = "Vuelo";
+            tabla.Columns[2].Name = "Compañía";
+            tabla.Columns[3].Name = "Velocidad anterior";
+            tabla.Columns[4].Name = "Velocidad nueva";
+            tabla.Columns[5].Name = "Teléfono";
+            tabla.Columns[6].Name = "Email";
+
+            Label estadoLabel = new Label();
+            estadoLabel.Dock = DockStyle.Bottom;
+            estadoLabel.Height = 28;
+            estadoLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            Controls.Add(tabla);
+            Controls.Add(estadoLabel);
+            Load += delegate
+            {
+                if (cambios.Count == 0)
+                    estadoLabel.Text = "Todavía no se han realizado cambios de velocidad.";
+                CargarCambios(tabla);
+            };
+        }
+
+        public void SetCambios(List<FlightPlanList.CambioVelocidad> listaCambios)
+        {
+            cambios = listaCambios;
+        }
+
+        private void CargarCambios(DataGridView tabla)
+        {
+            Dictionary<string, Compania> companias = new Dictionary<string, Compania>(StringComparer.OrdinalIgnoreCase);
+            GestionCompanias gestion = new GestionCompanias();
+            if (gestion.Iniciar() == 0)
+            {
+                try
+                {
+                    List<Compania> registradas = gestion.ListaCompanias();
+                    for (int i = 0; i < registradas.Count; i++)
+                        companias[registradas[i].GetNombre()] = registradas[i];
+                }
+                finally
+                {
+                    gestion.Cerrar();
+                }
+            }
+
+            for (int i = 0; i < cambios.Count; i++)
+            {
+                FlightPlanList.CambioVelocidad cambio = cambios[i];
+                string telefono = "No registrada";
+                string email = "No registrada";
+                Compania compania;
+                if (companias.TryGetValue(cambio.GetCompania(), out compania))
+                {
+                    telefono = compania.GetTelefono();
+                    email = compania.GetEmail();
+                }
+
+                tabla.Rows.Add(
+                    cambio.GetFechaHora().ToString("g"),
+                    cambio.GetIdVuelo(),
+                    cambio.GetCompania(),
+                    cambio.GetVelocidadAnterior(),
+                    cambio.GetVelocidadNueva(),
+                    telefono,
+                    email);
             }
         }
     }

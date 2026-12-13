@@ -7,7 +7,32 @@ namespace FlightLib
     // lista de planes de vuelo
     public class FlightPlanList
     {
+        public sealed class CambioVelocidad
+        {
+            readonly string idVuelo;
+            readonly string compania;
+            readonly double velocidadAnterior;
+            readonly double velocidadNueva;
+            readonly DateTime fechaHora;
+
+            internal CambioVelocidad(FlightPlan vuelo, double velocidadAnterior, double velocidadNueva)
+            {
+                idVuelo = vuelo.GetId();
+                compania = vuelo.GetCompañia();
+                this.velocidadAnterior = velocidadAnterior;
+                this.velocidadNueva = velocidadNueva;
+                fechaHora = DateTime.Now;
+            }
+
+            public string GetIdVuelo() { return idVuelo; }
+            public string GetCompania() { return compania; }
+            public double GetVelocidadAnterior() { return velocidadAnterior; }
+            public double GetVelocidadNueva() { return velocidadNueva; }
+            public DateTime GetFechaHora() { return fechaHora; }
+        }
+
         List<FlightPlan> lista = new List<FlightPlan>();
+        List<CambioVelocidad> cambiosVelocidad = new List<CambioVelocidad>();
 
         // crea la lista vacia
         public FlightPlanList()
@@ -18,6 +43,25 @@ namespace FlightLib
         {
             lista.Add(p);
             return 0;
+        }
+
+        public void SetVelocidad(int indice, double velocidad)
+        {
+            FlightPlan vuelo = GetFlightPlan(indice);
+            if (vuelo == null)
+                throw new ArgumentOutOfRangeException("indice");
+
+            double velocidadAnterior = vuelo.GetVelocidad();
+            if (velocidadAnterior == velocidad)
+                return;
+
+            vuelo.SetVelocidad(velocidad);
+            cambiosVelocidad.Add(new CambioVelocidad(vuelo, velocidadAnterior, velocidad));
+        }
+
+        public List<CambioVelocidad> GetCambiosVelocidad()
+        {
+            return new List<CambioVelocidad>(cambiosVelocidad);
         }
 
         // carga los vuelos de un fichero de texto y devuelve la lista de errores que encuentre
@@ -104,7 +148,10 @@ namespace FlightLib
 
             // solo nos quedamos con los vuelos nuevos si no ha habido errores
             if (errores.Count == 0)
+            {
                 lista = nuevos;
+                cambiosVelocidad.Clear();
+            }
 
             return errores;
         }
@@ -205,7 +252,11 @@ namespace FlightLib
                 {
                     if (lista[i].PredecirConflicto(lista[j], distanciaSeguridad, tiempoCiclo))
                     {
+                        double velocidadAnterior = lista[j].GetVelocidad();
                         bool res = lista[i].ResolverConflicto(lista[j], distanciaSeguridad, tiempoCiclo);
+                        double velocidadNueva = lista[j].GetVelocidad();
+                        if (velocidadAnterior != velocidadNueva)
+                            cambiosVelocidad.Add(new CambioVelocidad(lista[j], velocidadAnterior, velocidadNueva));
                         if (!res)
                             return false;
                     }

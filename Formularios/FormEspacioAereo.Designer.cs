@@ -43,6 +43,7 @@
             this.cambiarVelocidadesButton = new System.Windows.Forms.Button();
             this.atrasButton = new System.Windows.Forms.Button();
             this.guardarYSalirButton = new System.Windows.Forms.Button();
+            this.historialVelocidadesButton = new System.Windows.Forms.Button();
             this.alarmLabel = new System.Windows.Forms.Label();
             this.eje_y = new System.Windows.Forms.Label();
             this.eje_x = new System.Windows.Forms.Label();
@@ -167,6 +168,17 @@
             this.cambiarVelocidadesButton.UseVisualStyleBackColor = true;
             this.cambiarVelocidadesButton.Click += new System.EventHandler(this.cambiarVelocidadesButton_Click);
             // 
+            // historialVelocidadesButton
+            // 
+            this.historialVelocidadesButton.Location = new System.Drawing.Point(656, 389);
+            this.historialVelocidadesButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.historialVelocidadesButton.Name = "historialVelocidadesButton";
+            this.historialVelocidadesButton.Size = new System.Drawing.Size(129, 35);
+            this.historialVelocidadesButton.TabIndex = 12;
+            this.historialVelocidadesButton.Text = "Historial velocidades";
+            this.historialVelocidadesButton.UseVisualStyleBackColor = true;
+            this.historialVelocidadesButton.Click += new System.EventHandler(this.historialVelocidadesButton_Click);
+            // 
             // atrasButton
             // 
             this.atrasButton.Location = new System.Drawing.Point(668, 128);
@@ -227,6 +239,7 @@
             this.BackColor = System.Drawing.SystemColors.Window;
             this.ClientSize = new System.Drawing.Size(796, 548);
             this.Controls.Add(this.alarmLabel);
+            this.Controls.Add(this.historialVelocidadesButton);
             this.Controls.Add(this.atrasButton);
             this.Controls.Add(this.guardarYSalirButton);
             this.Controls.Add(this.cambiarVelocidadesButton);
@@ -268,6 +281,7 @@
         private System.Windows.Forms.Button cambiarVelocidadesButton;
         private System.Windows.Forms.Button atrasButton;
         private System.Windows.Forms.Button guardarYSalirButton;
+        private System.Windows.Forms.Button historialVelocidadesButton;
         private System.Windows.Forms.Label alarmLabel;
         private System.Windows.Forms.Label eje_y;
         private System.Windows.Forms.Label eje_x;
