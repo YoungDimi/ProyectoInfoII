@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Principal));
             this.MenuOpciones = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.opcionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -53,8 +54,8 @@
             this.opcionesToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 3, 0, 3);
-            this.menuStrip1.Size = new System.Drawing.Size(800, 30);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 2, 0, 2);
+            this.menuStrip1.Size = new System.Drawing.Size(600, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -66,45 +67,46 @@
             this.espacioAereoToolStripMenuItem,
             this.gestionarCompañiasAéreasToolStripMenuItem});
             this.opcionesToolStripMenuItem.Name = "opcionesToolStripMenuItem";
-            this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(85, 24);
+            this.opcionesToolStripMenuItem.Size = new System.Drawing.Size(69, 20);
             this.opcionesToolStripMenuItem.Text = "Opciones";
             // 
             // introducirPlanesDeVueloToolStripMenuItem
             // 
             this.introducirPlanesDeVueloToolStripMenuItem.Name = "introducirPlanesDeVueloToolStripMenuItem";
-            this.introducirPlanesDeVueloToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.introducirPlanesDeVueloToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.introducirPlanesDeVueloToolStripMenuItem.Text = "Cargar planes de vuelo";
             this.introducirPlanesDeVueloToolStripMenuItem.Click += new System.EventHandler(this.introducirPlanesDeVueloToolStripMenuItem_Click);
             // 
             // configuraciónDelSimuladorToolStripMenuItem
             // 
             this.configuraciónDelSimuladorToolStripMenuItem.Name = "configuraciónDelSimuladorToolStripMenuItem";
-            this.configuraciónDelSimuladorToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.configuraciónDelSimuladorToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.configuraciónDelSimuladorToolStripMenuItem.Text = "Configuración del simulador";
             this.configuraciónDelSimuladorToolStripMenuItem.Click += new System.EventHandler(this.configuraciónDelSimuladorToolStripMenuItem_Click);
             // 
             // espacioAereoToolStripMenuItem
             // 
             this.espacioAereoToolStripMenuItem.Name = "espacioAereoToolStripMenuItem";
-            this.espacioAereoToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.espacioAereoToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.espacioAereoToolStripMenuItem.Text = "Espacio Aereo";
             this.espacioAereoToolStripMenuItem.Click += new System.EventHandler(this.espacioAereoToolStripMenuItem_Click);
             // 
             // gestionarCompañiasAéreasToolStripMenuItem
             // 
             this.gestionarCompañiasAéreasToolStripMenuItem.Name = "gestionarCompañiasAéreasToolStripMenuItem";
-            this.gestionarCompañiasAéreasToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.gestionarCompañiasAéreasToolStripMenuItem.Size = new System.Drawing.Size(225, 22);
             this.gestionarCompañiasAéreasToolStripMenuItem.Text = "Gestionar compañias aéreas";
             this.gestionarCompañiasAéreasToolStripMenuItem.Click += new System.EventHandler(this.gestionarCompañiasAéreasToolStripMenuItem_Click);
             // 
             // Principal
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 451);
+            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
+            this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.Name = "Principal";
             this.Text = "Principal";
             this.menuStrip1.ResumeLayout(false);

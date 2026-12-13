@@ -368,5 +368,33 @@ namespace Formularios
                 MessageBox.Show("No se ha podido eliminar la compañía.", "Error");
             }
         }
+
+        private void quitarTodoButton_Click(object sender, EventArgs e)
+        {
+            if (gridCompanias.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay compañías para eliminar.", "Error");
+                return;
+            }
+
+            GestionCompanias gestion = new GestionCompanias();
+            if (gestion.Iniciar() == -1)
+            {
+                MessageBox.Show("No se ha encontrado la base de datos.", "Error");
+                return;
+            }
+
+            try
+            {
+                gestion.EliminarTodasLasCompanias();
+                MessageBox.Show("Todas las compañías eliminadas.", "Éxito");
+            }
+            finally
+            {
+                gestion.Cerrar();
+            }
+
+            RecargarLista();
+        }
     }
 }

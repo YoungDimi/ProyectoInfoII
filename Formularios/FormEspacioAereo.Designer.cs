@@ -59,7 +59,7 @@
             // startAutoButton
             // 
             this.startAutoButton.Location = new System.Drawing.Point(693, 198);
-            this.startAutoButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.startAutoButton.Margin = new System.Windows.Forms.Padding(2);
             this.startAutoButton.Name = "startAutoButton";
             this.startAutoButton.Size = new System.Drawing.Size(56, 21);
             this.startAutoButton.TabIndex = 4;
@@ -71,7 +71,7 @@
             // 
             this.stopAutoButton.Enabled = false;
             this.stopAutoButton.Location = new System.Drawing.Point(693, 223);
-            this.stopAutoButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.stopAutoButton.Margin = new System.Windows.Forms.Padding(2);
             this.stopAutoButton.Name = "stopAutoButton";
             this.stopAutoButton.Size = new System.Drawing.Size(56, 23);
             this.stopAutoButton.TabIndex = 5;
@@ -84,7 +84,7 @@
             this.panel1.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.panel1.Controls.Add(this.avion1);
             this.panel1.Location = new System.Drawing.Point(75, 78);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(550, 416);
             this.panel1.TabIndex = 0;
@@ -95,7 +95,7 @@
             this.avion1.BackColor = System.Drawing.Color.Transparent;
             this.avion1.Image = ((System.Drawing.Image)(resources.GetObject("avion1.Image")));
             this.avion1.Location = new System.Drawing.Point(376, 120);
-            this.avion1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.avion1.Margin = new System.Windows.Forms.Padding(2);
             this.avion1.Name = "avion1";
             this.avion1.Size = new System.Drawing.Size(15, 15);
             this.avion1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -116,7 +116,7 @@
             // moverButton
             // 
             this.moverButton.Location = new System.Drawing.Point(668, 91);
-            this.moverButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.moverButton.Margin = new System.Windows.Forms.Padding(2);
             this.moverButton.Name = "moverButton";
             this.moverButton.Size = new System.Drawing.Size(108, 32);
             this.moverButton.TabIndex = 3;
@@ -127,7 +127,7 @@
             // DatosVuelosButton
             // 
             this.DatosVuelosButton.Location = new System.Drawing.Point(656, 339);
-            this.DatosVuelosButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.DatosVuelosButton.Margin = new System.Windows.Forms.Padding(2);
             this.DatosVuelosButton.Name = "DatosVuelosButton";
             this.DatosVuelosButton.Size = new System.Drawing.Size(129, 47);
             this.DatosVuelosButton.TabIndex = 6;
@@ -138,7 +138,7 @@
             // conflictosButton
             // 
             this.conflictosButton.Location = new System.Drawing.Point(656, 428);
-            this.conflictosButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.conflictosButton.Margin = new System.Windows.Forms.Padding(2);
             this.conflictosButton.Name = "conflictosButton";
             this.conflictosButton.Size = new System.Drawing.Size(129, 42);
             this.conflictosButton.TabIndex = 7;
@@ -149,7 +149,7 @@
             // buttonReiniciar
             // 
             this.buttonReiniciar.Location = new System.Drawing.Point(693, 250);
-            this.buttonReiniciar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonReiniciar.Margin = new System.Windows.Forms.Padding(2);
             this.buttonReiniciar.Name = "buttonReiniciar";
             this.buttonReiniciar.Size = new System.Drawing.Size(56, 19);
             this.buttonReiniciar.TabIndex = 8;
@@ -160,24 +160,13 @@
             // cambiarVelocidadesButton
             // 
             this.cambiarVelocidadesButton.Location = new System.Drawing.Point(656, 299);
-            this.cambiarVelocidadesButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cambiarVelocidadesButton.Margin = new System.Windows.Forms.Padding(2);
             this.cambiarVelocidadesButton.Name = "cambiarVelocidadesButton";
             this.cambiarVelocidadesButton.Size = new System.Drawing.Size(129, 35);
             this.cambiarVelocidadesButton.TabIndex = 9;
             this.cambiarVelocidadesButton.Text = "Cambiar velocidades";
             this.cambiarVelocidadesButton.UseVisualStyleBackColor = true;
             this.cambiarVelocidadesButton.Click += new System.EventHandler(this.cambiarVelocidadesButton_Click);
-            // 
-            // historialVelocidadesButton
-            // 
-            this.historialVelocidadesButton.Location = new System.Drawing.Point(656, 389);
-            this.historialVelocidadesButton.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.historialVelocidadesButton.Name = "historialVelocidadesButton";
-            this.historialVelocidadesButton.Size = new System.Drawing.Size(129, 35);
-            this.historialVelocidadesButton.TabIndex = 12;
-            this.historialVelocidadesButton.Text = "Historial velocidades";
-            this.historialVelocidadesButton.UseVisualStyleBackColor = true;
-            this.historialVelocidadesButton.Click += new System.EventHandler(this.historialVelocidadesButton_Click);
             // 
             // atrasButton
             // 
@@ -198,6 +187,17 @@
             this.guardarYSalirButton.Text = "Guardar y salir";
             this.guardarYSalirButton.UseVisualStyleBackColor = true;
             this.guardarYSalirButton.Click += new System.EventHandler(this.guardarYSalirButton_Click);
+            // 
+            // historialVelocidadesButton
+            // 
+            this.historialVelocidadesButton.Location = new System.Drawing.Point(656, 389);
+            this.historialVelocidadesButton.Margin = new System.Windows.Forms.Padding(2);
+            this.historialVelocidadesButton.Name = "historialVelocidadesButton";
+            this.historialVelocidadesButton.Size = new System.Drawing.Size(129, 35);
+            this.historialVelocidadesButton.TabIndex = 12;
+            this.historialVelocidadesButton.Text = "Historial velocidades";
+            this.historialVelocidadesButton.UseVisualStyleBackColor = true;
+            this.historialVelocidadesButton.Click += new System.EventHandler(this.historialVelocidadesButton_Click);
             // 
             // alarmLabel
             // 
@@ -237,6 +237,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Window;
+            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(796, 548);
             this.Controls.Add(this.alarmLabel);
             this.Controls.Add(this.historialVelocidadesButton);
@@ -254,7 +255,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.panel1);
             this.Location = new System.Drawing.Point(300, 300);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormEspacioAereo";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "EspacioAereo";

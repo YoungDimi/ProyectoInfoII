@@ -146,3 +146,27 @@ C:\Users\Dmitriy\source\repos\ProyectoInfoII\v3fasepostabdal\Formularios\obj\Deb
 C:\Users\Dmitriy\source\repos\ProyectoInfoII\v3fasepostabdal\Formularios\obj\Debug\Formular.9034CDC0.Up2Date
 C:\Users\Dmitriy\source\repos\ProyectoInfoII\v3fasepostabdal\Formularios\obj\Debug\Formularios.exe
 C:\Users\Dmitriy\source\repos\ProyectoInfoII\v3fasepostabdal\Formularios\obj\Debug\Formularios.pdb
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\Formularios.exe.config
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\Formularios.exe
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\Formularios.pdb
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\FlightLib.dll
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\GestionUsuarios.dll
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\System.Data.SQLite.dll
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\FlightLib.pdb
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\bin\Debug\GestionUsuarios.pdb
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.csproj.AssemblyReference.cache
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FlightInfo.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormCambiarVelocidades.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormCompanias.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormDatosVuelos.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormDistanciasVuelos.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormLogin.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.Principal.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormAddConfig.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.FormEspacioAereo.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.Properties.Resources.resources
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.csproj.GenerateResource.cache
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.csproj.CoreCompileInputs.cache
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formular.9034CDC0.Up2Date
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.exe
+C:\Users\radma\OneDrive\Desktop\info final\Formularios\obj\Debug\Formularios.pdb

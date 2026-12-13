@@ -188,6 +188,14 @@ namespace GestionUsuarios
             }
             return lista;
         }
+        public void EliminarTodasLasCompanias()
+        {
+            const string sql = "DELETE FROM companias";
+            using (SQLiteCommand cmd = new SQLiteCommand(sql, cnx))
+            {
+                cmd.ExecuteNonQuery();
+            }
+        }
 
     }
 }
