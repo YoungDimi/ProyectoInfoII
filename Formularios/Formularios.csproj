@@ -177,18 +177,23 @@
       <Project>{3b53fcd9-7a68-42ef-a9da-b0628f94a07e}</Project>
       <Name>FlightLib</Name>
     </ProjectReference>
-    <ProjectReference Include="..\GestionUsuarios\GestionBD.csproj">
-      <Project>{6a1b9682-8c34-4e31-90ca-10ade9108ebc}</Project>
-      <Name>GestionBD</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\avion_negro.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="bin\Debug\vuelos_conflicto.txt" />
-    <Content Include="bin\Debug\vuelos_con_errores.txt" />
-    <Content Include="bin\Debug\vuelos_sin_conflicto.txt" />
+    <Content Include="bin\Debug\vuelos_conflicto.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="bin\Debug\vuelos_con_errores.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="bin\Debug\vuelos_sin_conflicto.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="compañias.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

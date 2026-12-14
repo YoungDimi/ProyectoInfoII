@@ -48,3 +48,23 @@ C:\Users\radma\OneDrive\Desktop\info final\SimulatorConsole\obj\Debug\SimulatorC
 C:\Users\radma\OneDrive\Desktop\info final\SimulatorConsole\obj\Debug\Simulato.840E03AB.Up2Date
 C:\Users\radma\OneDrive\Desktop\info final\SimulatorConsole\obj\Debug\SimulatorConsole.exe
 C:\Users\radma\OneDrive\Desktop\info final\SimulatorConsole\obj\Debug\SimulatorConsole.pdb
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.exe.config
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.exe
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.pdb
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\bin\Debug\FlightLib.dll
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\bin\Debug\FlightLib.pdb
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.csproj.AssemblyReference.cache
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.csproj.CoreCompileInputs.cache
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\obj\Debug\Simulato.840E03AB.Up2Date
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.exe
+C:\Users\Dmitriy\Downloads\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.exe.config
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.exe
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\bin\Debug\SimulatorConsole.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\bin\Debug\FlightLib.dll
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\bin\Debug\FlightLib.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.csproj.AssemblyReference.cache
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.csproj.CoreCompileInputs.cache
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\obj\Debug\Simulato.840E03AB.Up2Date
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.exe
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\SimulatorConsole\obj\Debug\SimulatorConsole.pdb

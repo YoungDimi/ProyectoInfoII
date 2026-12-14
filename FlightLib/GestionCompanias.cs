@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
 using System.IO;
 using FlightLib;
 using System;
+
 namespace GestionUsuarios
 {
     // funciones de la tabla de compañias de la base de datos
@@ -134,33 +135,47 @@ namespace GestionUsuarios
             SQLiteCommand command = new SQLiteCommand(sql, cnx);
             command.ExecuteNonQuery();
         }
+
         // escribe en un fichero cada cambio de velocidad con el telefono y email de su compañia
         // la base de datos tiene que estar abierta (Iniciar) antes de llamarlo
-        public void GuardarInformeCambios(List<CambioVelocidad> cambios, string ruta)
+        public bool GuardarInformeCambios(List<CambioVelocidad> cambios, string ruta)
         {
-            StreamWriter W = new StreamWriter(ruta);
-            W.WriteLine("CAMBIOS DE VELOCIDAD PARA RESOLVER CONFLICTOS");
-            W.WriteLine("");
-
-            for (int i = 0; i < cambios.Count; i++)
+            try
             {
-                CambioVelocidad c = cambios[i];
-                string telefono = "no registrada";
-                string email = "no registrada";
-                Compania compania = BuscarCompania(c.GetCompania());
-                if (compania != null)
+                using (StreamWriter W = new StreamWriter(ruta))
                 {
-                    telefono = compania.GetTelefono();
-                    email = compania.GetEmail();
-                }
+                    W.WriteLine("CAMBIOS DE VELOCIDAD PARA RESOLVER CONFLICTOS");
+                    W.WriteLine("");
 
-                W.WriteLine("Vuelo " + c.GetIdVuelo() + " (" + c.GetCompania() + ")");
-                W.WriteLine("   Hora del cambio: " + c.GetFechaHora());
-                W.WriteLine("   Velocidad: " + Math.Round(c.GetVelocidadAnterior(), 2) + " -> " + Math.Round(c.GetVelocidadNueva(), 2));
-                W.WriteLine("   Contacto: teléfono " + telefono + ", email " + email);
-                W.WriteLine("");
+                    for (int i = 0; i < cambios.Count; i++)
+                    {
+                        CambioVelocidad c = cambios[i];
+                        string telefono = "no registrada";
+                        string email = "no registrada";
+                        Compania compania = BuscarCompania(c.GetCompania());
+                        if (compania != null)
+                        {
+                            telefono = compania.GetTelefono();
+                            email = compania.GetEmail();
+                        }
+
+                        W.WriteLine("Vuelo " + c.GetIdVuelo() + " (" + c.GetCompania() + ")");
+                        W.WriteLine("   Hora del cambio: " + c.GetFechaHora());
+                        W.WriteLine("   Velocidad: " + Math.Round(c.GetVelocidadAnterior(), 2) + " -> " + Math.Round(c.GetVelocidadNueva(), 2));
+                        W.WriteLine("   Contacto: teléfono " + telefono + ", email " + email);
+                        W.WriteLine("");
+                    }
+                }
+                return true;
             }
-            W.Close();
+            catch (IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
+            }
         }
     }
 }

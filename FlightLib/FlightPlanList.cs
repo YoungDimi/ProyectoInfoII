@@ -50,13 +50,32 @@ namespace FlightLib
         {
             List<string> errores = new List<string>();
             List<FlightPlan> nuevos = new List<FlightPlan>();
+            string[] lineas;
 
-            StreamReader R = new StreamReader(rutaArchivo);
-            string linea = R.ReadLine();
-
-            int numeroLinea = 1;
-            while (linea != null)
+            try
             {
+                lineas = File.ReadAllLines(rutaArchivo);
+            }
+            catch (FileNotFoundException)
+            {
+                errores.Add("No se ha encontrado el fichero.");
+                return errores;
+            }
+            catch (IOException)
+            {
+                errores.Add("No se ha podido leer el fichero.");
+                return errores;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                errores.Add("No se ha podido leer el fichero.");
+                return errores;
+            }
+
+            for (int indiceLinea = 0; indiceLinea < lineas.Length; indiceLinea++)
+            {
+                string linea = lineas[indiceLinea];
+                int numeroLinea = indiceLinea + 1;
                 string[] campos = linea.Split(' ');
 
                 if (linea.Trim() == "")
@@ -116,11 +135,7 @@ namespace FlightLib
                     if (errores.Count == erroresAntes)
                         nuevos.Add(new FlightPlan(id, compania, ix, iy, fx, fy, velocidad));
                 }
-
-                linea = R.ReadLine();
-                numeroLinea++;
             }
-            R.Close();
 
             if (errores.Count == 0 && nuevos.Count == 0)
                 errores.Add("El archivo no contiene planes de vuelo.");
@@ -137,19 +152,30 @@ namespace FlightLib
 
         // guarda los vuelos en un fichero con el mismo formato que el de entrada
         // la posicion actual se guarda como inicial, para seguir la simulacion desde ahi
-        public void GuardarEnArchivo(string rutaArchivo)
+        public bool GuardarEnArchivo(string rutaArchivo)
         {
-            StreamWriter W = new StreamWriter(rutaArchivo);
-
-            for (int i = 0; i < lista.Count; i++)
+            try
             {
-                FlightPlan vuelo = lista[i];
-                W.WriteLine(vuelo.GetId() + " " + vuelo.GetCompañia() + " " + vuelo.GetVelocidad() + " " +
-                            vuelo.GetCurrentPosition().GetX() + " " + vuelo.GetCurrentPosition().GetY() + " " +
-                            vuelo.GetFinalPosition().GetX() + " " + vuelo.GetFinalPosition().GetY());
+                using (StreamWriter W = new StreamWriter(rutaArchivo))
+                {
+                    for (int i = 0; i < lista.Count; i++)
+                    {
+                        FlightPlan vuelo = lista[i];
+                        W.WriteLine(vuelo.GetId() + " " + vuelo.GetCompañia() + " " + vuelo.GetVelocidad() + " " +
+                                    vuelo.GetCurrentPosition().GetX() + " " + vuelo.GetCurrentPosition().GetY() + " " +
+                                    vuelo.GetFinalPosition().GetX() + " " + vuelo.GetFinalPosition().GetY());
+                    }
+                }
+                return true;
             }
-
-            W.Close();
+            catch (IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
+            }
         }
 
         // devuelve el vuelo de la posicion i (null si no existe)

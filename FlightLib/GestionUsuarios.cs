@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.SQLite;
 using System.IO;
 
@@ -8,9 +8,6 @@ namespace GestionUsuarios
     public class GestionUsuarios
     {
         SQLiteConnection cnx;
-
-       
-        
 
         // abre la base de datos
         // devuelve 0 si va bien y -1 si no encuentra el fichero
@@ -74,6 +71,5 @@ namespace GestionUsuarios
             else
                 return -1;
         }
-
     }
 }

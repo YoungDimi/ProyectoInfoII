@@ -46,3 +46,23 @@ C:\Users\radma\OneDrive\Desktop\info final\FlightLib\obj\Debug\FlightLib.csproj.
 C:\Users\radma\OneDrive\Desktop\info final\FlightLib\obj\Debug\FlightLib.csproj.CoreCompileInputs.cache
 C:\Users\radma\OneDrive\Desktop\info final\FlightLib\obj\Debug\FlightLib.dll
 C:\Users\radma\OneDrive\Desktop\info final\FlightLib\obj\Debug\FlightLib.pdb
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\bin\Debug\FlightLib.dll
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\bin\Debug\FlightLib.pdb
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\obj\Debug\FlightLib.csproj.AssemblyReference.cache
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\obj\Debug\FlightLib.csproj.CoreCompileInputs.cache
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\obj\Debug\FlightLib.dll
+C:\Users\Dmitriy\Downloads\v3alarmaprueba\FlightLib\obj\Debug\FlightLib.pdb
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\bin\Debug\FlightLib.dll
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\bin\Debug\FlightLib.pdb
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\obj\Debug\FlightLib.csproj.AssemblyReference.cache
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\obj\Debug\FlightLib.csproj.CoreCompileInputs.cache
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\obj\Debug\FlightLib.dll
+C:\Users\Dmitriy\Downloads\V3DEF (1)\V3DEF\FlightLib\obj\Debug\FlightLib.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\bin\Debug\FlightLib.dll
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\bin\Debug\FlightLib.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\obj\Debug\FlightLib.csproj.AssemblyReference.cache
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\obj\Debug\FlightLib.csproj.CoreCompileInputs.cache
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\obj\Debug\FlightLib.dll
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\obj\Debug\FlightLib.pdb
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\bin\Debug\System.Data.SQLite.dll
+C:\Users\radma\OneDrive\Desktop\V3DEFI\V3DEF\FlightLib\obj\Debug\FlightLib.csproj.Up2Date

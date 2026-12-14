@@ -103,15 +103,10 @@ namespace Formularios
                 return;
             }
 
-            try
-            {
-                gestion.GuardarInformeCambios(cambios, dialogo.FileName);
+            if (gestion.GuardarInformeCambios(cambios, dialogo.FileName))
                 MessageBox.Show("Cambios guardados en " + dialogo.FileName);
-            }
-            catch (Exception)
-            {
+            else
                 MessageBox.Show("No se ha podido guardar el fichero.");
-            }
             gestion.Cerrar();
         }
     }

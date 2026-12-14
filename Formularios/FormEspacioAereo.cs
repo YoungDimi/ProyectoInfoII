@@ -166,37 +166,22 @@ namespace Formularios
 
             panel1.Invalidate();
 
-            // alarma
+            // La alarma avisa del conflicto, pero no detiene la simulacion.
             if (lista.HayConflicto(securityDistance))
             {
-                autoTimer.Stop();
-                startAutoButton.Enabled = true;
-                stopAutoButton.Enabled = false;
                 alarmLabel.Visible = true;
+
+                // solo suena en el momento en que empieza el conflicto, no en cada ciclo
+                if (!habiaConflicto)
+                    SystemSounds.Beep.Play();
+                habiaConflicto = true;
             }
             else
             {
                 alarmLabel.Visible = false;
-                // alarma
-                if (lista.HayConflicto(securityDistance))
-                {
-                    autoTimer.Stop();
-                    startAutoButton.Enabled = true;
-                    stopAutoButton.Enabled = false;
-                    alarmLabel.Visible = true;
-
-                    // solo suena en el momento en que empieza el conflicto, no en cada ciclo
-                    if (habiaConflicto == false)
-                        SystemSounds.Beep.Play();
-                    habiaConflicto = true;
-                }
-                else
-                {
-                    alarmLabel.Visible = false;
-                    habiaConflicto = false;
-                }
+                habiaConflicto = false;
             }
-            }
+        }
 
         // al abrir crea los aviones, mira si habra conflicto y los coloca
         // al abrir crea los aviones, mira si habra conflicto y los coloca
@@ -358,13 +343,12 @@ namespace Formularios
             if (dialogo.ShowDialog() != DialogResult.OK)
                 return;
 
-            try
+            if (lista.GuardarEnArchivo(dialogo.FileName))
             {
-                lista.GuardarEnArchivo(dialogo.FileName);
                 MessageBox.Show("Simulación guardada. Carga este fichero más adelante para continuar desde aquí.");
                 Close();
             }
-            catch (Exception)
+            else
             {
                 MessageBox.Show("No se ha podido guardar el fichero.");
             }

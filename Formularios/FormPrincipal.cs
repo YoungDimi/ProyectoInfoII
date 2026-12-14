@@ -30,32 +30,21 @@ namespace Formularios
                 return;
 
             FlightPlanList nueva = new FlightPlanList();
-            try
-            {
-                List<string> errores = nueva.CargarDesdeArchivo(dialogo.FileName);
+            List<string> errores = nueva.CargarDesdeArchivo(dialogo.FileName);
 
-                if (errores.Count > 0)
-                {
-                    // un error por linea
-                    string mensaje = "El fichero tiene errores y no se ha cargado:\n\n";
-                    for (int i = 0; i < errores.Count; i++)
-                        mensaje = mensaje + errores[i] + "\n";
-
-                    MessageBox.Show(mensaje, "Error en el fichero");
-                    return;
-                }
-
-                lista = nueva;
-                MessageBox.Show("Se han cargado " + lista.GetNumber() + " planes de vuelo.", "Carga correcta");
-            }
-            catch (FileNotFoundException)
+            if (errores.Count > 0)
             {
-                MessageBox.Show("No se ha encontrado el fichero.", "Error");
+                // un error por linea
+                string mensaje = "No se ha podido cargar el fichero:\n\n";
+                for (int i = 0; i < errores.Count; i++)
+                    mensaje = mensaje + errores[i] + "\n";
+
+                MessageBox.Show(mensaje, "Error en el fichero");
+                return;
             }
-            catch (Exception)
-            {
-                MessageBox.Show("No se ha podido leer el fichero.", "Error");
-            }
+
+            lista = nueva;
+            MessageBox.Show("Se han cargado " + lista.GetNumber() + " planes de vuelo.", "Carga correcta");
         }
 
         // abre la ventana de configuracion y luego recoge los valores
